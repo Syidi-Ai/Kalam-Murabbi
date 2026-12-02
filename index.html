@@ -103,8 +103,152 @@
       transform: none !important;
     }
 
+    /* Mod Skrin Penuh Maksimum */
+    #app-stage.custom-fullscreen-active {
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 9999;
+    }
+
     /* ==========================================================================
-       2. KANVAS INFINITE & CORAK LATAR BELAKANG
+       2. GERBANG MULTI-LOGIN GURU (RESPONSIF LAPTOP, TABLET & TELEFON)
+       ========================================================================== */
+    #auth-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #0f6cbd 55%, #1e3a8a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    #auth-overlay.hidden {
+      display: none;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.36);
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 94%;
+      overflow-y: auto;
+    }
+
+    .auth-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-brand-row img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: #ffffff;
+      color: #0f6cbd;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auth-field.hidden {
+      display: none;
+    }
+
+    .auth-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      background: #f8fafc;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .auth-field input:focus {
+      outline: none;
+      border-color: #0f6cbd;
+      background: #ffffff;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0f6cbd;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .auth-submit-btn:hover:not(:disabled) {
+      background: #115ea3;
+    }
+
+    .auth-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* ==========================================================================
+       3. KANVAS INFINITE & CORAK LATAR BELAKANG
        ========================================================================== */
     #viewport {
       position: absolute;
@@ -168,7 +312,7 @@
     }
 
     /* ==========================================================================
-       3. BAR NAVIGASI ATAS BERKATEGORI (TIADA SCROLL KIRI-KANAN)
+       4. BAR NAVIGASI ATAS BERKATEGORI (TIADA SCROLL KIRI-KANAN)
        ========================================================================== */
     .top-bar {
       position: absolute;
@@ -215,7 +359,7 @@
       display: none;
       flex-direction: column;
       gap: 3px;
-      min-width: 225px;
+      min-width: 230px;
       max-height: 75vh;
       overflow-y: auto;
       z-index: 95;
@@ -283,6 +427,23 @@
       border: 1px solid rgba(15, 108, 189, 0.22);
     }
 
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f6cbd;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .board-title-input {
       border: 1px solid transparent;
       background: transparent;
@@ -292,8 +453,8 @@
       color: var(--text-primary);
       padding: 4px 6px;
       border-radius: 6px;
-      width: 155px;
-      min-width: 75px;
+      width: 135px;
+      min-width: 68px;
       user-select: text;
       -webkit-user-select: text;
       transition: all 0.15s ease;
@@ -340,6 +501,71 @@
       color: #ffffff;
     }
     .icon-btn.primary:hover { background: var(--accent-primary-hover); }
+    .icon-btn.active-fs {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Butang Verbal (Suara-ke-Teks Bahasa Melayu) */
+    .verbal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-pill);
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .verbal-btn:hover {
+      background: #eff6ff;
+      border-color: #0f6cbd;
+      color: #0f6cbd;
+    }
+
+    .verbal-btn.listening {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      animation: pulseVerbal 1s infinite alternate;
+    }
+
+    @keyframes pulseVerbal {
+      from { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      to { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    #verbal-live-banner {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid #ef4444;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 88;
+      max-width: 88%;
+    }
+
+    #verbal-live-banner.open {
+      display: inline-flex;
+    }
 
     .sync-status-pill {
       display: inline-flex;
@@ -398,7 +624,7 @@
     }
 
     /* ==========================================================================
-       4. DOK ALAT SISI KIRI BERKATEGORI & POPOVER SUB-ALAT
+       5. DOK ALAT SISI KIRI BERKATEGORI & POPOVER SUB-ALAT
        ========================================================================== */
     .create-toolbar {
       position: absolute;
@@ -461,63 +687,12 @@
       opacity: 0.55;
     }
 
-    .tool-btn {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: transparent;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tool-btn:hover {
-      background: var(--bg-surface-hover);
-      color: var(--text-primary);
-    }
-
-    .tool-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-    }
-
-    .tool-btn svg,
     .cat-btn svg {
       width: 19px;
       height: 19px;
       stroke-width: 2;
     }
 
-    .tool-btn::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      left: 52px;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 5px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-4px);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      box-shadow: var(--shadow-sm);
-      z-index: 60;
-    }
-
-    .tool-btn:hover::after {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* Panel Sub-Alat & Tetapan Kategori */
     .tool-popover {
       position: absolute;
       left: 66px;
@@ -657,7 +832,7 @@
     }
 
     /* ==========================================================================
-       5. KAWALAN ZUM BAWAH KANAN & KEKUNCI PINTAS
+       6. KAWALAN ZUM BAWAH KANAN & OBJEK PAPAN PUTIH
        ========================================================================== */
     .bottom-right-controls {
       position: absolute;
@@ -684,9 +859,6 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       6. OBJEK PAPAN PUTIH (NOTA, TEKS, BENTUK, GAMBAR, BINGKAI, EMBED)
-       ========================================================================== */
     .wb-object {
       position: absolute;
       transform-origin: 0 0;
@@ -704,7 +876,6 @@
       cursor: default;
     }
 
-    /* Titik Kawalan Ubah Saiz 8 Arah (Gaya Microsoft Whiteboard) */
     .resize-handle {
       position: absolute;
       width: 14px;
@@ -754,7 +925,6 @@
       .resize-handle[data-dir="e"]  { right: -10px; width: 14px; height: 28px; }
     }
 
-    /* Nota Pelekit */
     .wb-sticky {
       border-radius: 4px;
       box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.08);
@@ -776,16 +946,6 @@
       overflow-y: auto;
     }
 
-    .wb-sticky-author {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(15, 23, 42, 0.55);
-      margin-top: 8px;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      padding-top: 4px;
-    }
-
-    /* Kotak Teks */
     .wb-text {
       padding: 8px 12px;
       border-radius: 6px;
@@ -803,7 +963,6 @@
       line-height: 1.35;
     }
 
-    /* Header Kelas Sekolah (Hari, Tajuk, Tarikh) */
     .wb-text.class-header-field {
       border-bottom: 2.5px solid #0f172a;
       border-radius: 0;
@@ -817,7 +976,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* Bentuk Geometri */
     .wb-shape {
       display: flex;
       align-items: center;
@@ -845,7 +1003,6 @@
       pointer-events: none;
     }
 
-    /* Gambar */
     .wb-image {
       border-radius: 8px;
       overflow: visible;
@@ -862,7 +1019,6 @@
       pointer-events: none;
     }
 
-    /* Bingkai Mini-Whiteboard / Slaid Pembentangan */
     .wb-frame {
       border: 2.5px solid #94a3b8;
       border-radius: 14px;
@@ -945,13 +1101,12 @@
     }
 
     .wb-frame-body.is-empty::before {
-      content: "Klik dua kali di sini untuk menaip isi slaid, atau letakkan jadual, gambar, nota dan lakaran di dalam bingkai ini...";
+      content: "Klik dua kali atau guna butang Verbal BM untuk menaip isi slaid...";
       color: #94a3b8;
       font-style: italic;
       font-size: 14px;
     }
 
-    /* Kawalan Mod Bentang (Paparan Kecil vs Skrin Penuh) */
     .present-mode-pill {
       display: inline-flex;
       background: rgba(15, 23, 42, 0.65);
@@ -996,7 +1151,7 @@
       box-shadow: var(--shadow-lg);
       z-index: 45;
       transform: translate(-50%, -100%);
-      max-width: min(94vw, 720px);
+      max-width: min(94vw, 740px);
     }
 
     #context-toolbar.open { display: flex; }
@@ -1064,7 +1219,7 @@
     #inline-editor:focus { outline: none; }
 
     /* ==========================================================================
-       8. PEMBARIS MAYA INTERAKTIF (GAYA MICROSOFT WHITEBOARD)
+       8. PEMBARIS MAYA INTERAKTIF
        ========================================================================== */
     #virtual-ruler {
       position: absolute;
@@ -1088,13 +1243,8 @@
       touch-action: none;
     }
 
-    #virtual-ruler.open {
-      display: flex;
-    }
-
-    #virtual-ruler:active {
-      cursor: grabbing;
-    }
+    #virtual-ruler.open { display: flex; }
+    #virtual-ruler:active { cursor: grabbing; }
 
     #ruler-ticks-canvas {
       position: absolute;
@@ -1139,9 +1289,7 @@
       cursor: pointer;
     }
 
-    .ruler-mini-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .ruler-mini-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
     .ruler-rotate-knob {
       position: relative;
@@ -1161,7 +1309,7 @@
     }
 
     /* ==========================================================================
-       9. MODAL TEMPLAT & NOTIFIKASI TOAST
+       9. MODAL, NOTIFIKASI TOAST & BUIH TAMPAL PANTAS
        ========================================================================== */
     .modal-backdrop {
       position: absolute;
@@ -1269,7 +1417,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
+      z-index: 600;
       max-width: 90%;
       text-align: center;
     }
@@ -1279,7 +1427,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Menu Tampal Pantas Terus Pada Kanvas (Long-Press / Klik Kanan) */
     #canvas-paste-bubble {
       position: absolute;
       display: none;
@@ -1295,9 +1442,7 @@
       transform: translate(-50%, -115%);
     }
 
-    #canvas-paste-bubble.open {
-      display: inline-flex;
-    }
+    #canvas-paste-bubble.open { display: inline-flex; }
 
     #canvas-paste-bubble button {
       background: var(--accent-primary);
@@ -1312,12 +1457,10 @@
       white-space: nowrap;
     }
 
-    #canvas-paste-bubble button:hover {
-      background: var(--accent-primary-hover);
-    }
+    #canvas-paste-bubble button:hover { background: var(--accent-primary-hover); }
 
     /* ==========================================================================
-       10. PEMASA AKTIVITI, UNDIAN, PAPAN MURID & MOD PEMBENTANGAN
+       10. PEMASA AKTIVITI, EMBED/DOKUMEN, UNDIAN & MOD PEMBENTANGAN
        ========================================================================== */
     #timer-widget {
       position: absolute;
@@ -1458,7 +1601,6 @@
       100% { opacity: 0; transform: translateY(-130px) scale(1); }
     }
 
-    /* Mod Bentang (Pembentangan Slaid Penuh) */
     body.presentation-mode .top-bar,
     body.presentation-mode .create-toolbar,
     body.presentation-mode .tool-popover,
@@ -1487,11 +1629,8 @@
       max-width: 96%;
     }
 
-    body.presentation-mode #presentation-bar {
-      display: flex;
-    }
+    body.presentation-mode #presentation-bar { display: flex; }
 
-    /* Bar Pantas Bawah untuk Tukar Slaid Bingkai bila ada >= 1 bingkai */
     #frame-deck-bar {
       position: absolute;
       bottom: 12px;
@@ -1510,51 +1649,54 @@
       max-width: 72vw;
     }
 
-    #frame-deck-bar.visible {
-      display: flex;
-    }
+    #frame-deck-bar.visible { display: flex; }
+    body.presentation-mode #frame-deck-bar { display: none !important; }
 
-    body.presentation-mode #frame-deck-bar {
+    /* Mod Fokus Pengajaran (Menyembunyikan bar alat sisi/menu sekunder untuk ruang kanvas maksimum) */
+    body.focus-mode .create-toolbar,
+    body.focus-mode .tool-popover,
+    body.focus-mode #frame-deck-bar,
+    body.focus-mode .bottom-right-controls,
+    body.focus-mode .top-bar-group:first-child {
       display: none !important;
     }
-
-    /* Papan Murid Grid & Status */
-    .student-grid {
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      overflow-y: auto;
+    body.focus-mode .top-bar {
+      justify-content: flex-end;
     }
 
-    .student-card {
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Bar Kawalan Pantas Dokumen PDF / Media Terbenam */
+    .wb-embed-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-
-    .student-card-header {
+    .wb-embed-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .wb-embed-mini-btn:hover {
+      background: #eff6ff;
+      border-color: #0f6cbd;
+      color: #0f6cbd;
+    }
+    .wb-embed-note-strip {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #92400e;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-    }
-
-    .status-badge.ready { background: #dcfce7; color: #166534; }
-    .status-badge.progress { background: #fef9c3; color: #854d0e; }
-    .status-badge.help { background: #fee2e2; color: #991b1b; }
 
     /* ==========================================================================
        11. RESPONSIF TELEFON & TABLET (TIADA PERTINDIHAN ELEMEN)
@@ -1573,8 +1715,13 @@
       .brand-title-text {
         display: none;
       }
+      .user-chip {
+        max-width: 95px;
+        font-size: 10.5px;
+        padding: 2px 6px;
+      }
       .board-title-input {
-        width: 78px;
+        width: 72px;
         font-size: 12px;
         padding: 3px 4px;
       }
@@ -1582,6 +1729,11 @@
         height: 30px;
         padding: 0 6px;
         font-size: 11px;
+      }
+      .verbal-btn {
+        height: 28px;
+        padding: 0 7px;
+        font-size: 10.5px;
       }
       .sync-status-pill {
         height: 28px;
@@ -1623,11 +1775,10 @@
       }
       #frame-deck-bar {
         bottom: 8px;
-        max-width: 58%;
+        max-width: 56%;
       }
     }
 
-    /* Penyesuaian khusus apabila pengguna memilih mod POTRET di telefon */
     #app-stage.force-portrait .top-bar {
       flex-wrap: wrap;
       top: 6px;
@@ -1640,19 +1791,17 @@
       flex-wrap: wrap;
       justify-content: space-between;
     }
-    #app-stage.force-portrait .board-title-input {
-      width: 95px;
-    }
+    #app-stage.force-portrait .board-title-input { width: 92px; }
     #app-stage.force-portrait .create-toolbar {
-      top: 86px;
+      top: 88px;
       left: 6px;
-      max-height: calc(100% - 140px);
+      max-height: calc(100% - 142px);
     }
     #app-stage.force-portrait .tool-popover {
-      top: 86px;
+      top: 88px;
       left: 54px;
       max-width: calc(100% - 64px);
-      max-height: calc(100% - 140px);
+      max-height: calc(100% - 142px);
     }
     #app-stage.force-portrait #frame-deck-bar {
       bottom: 46px;
@@ -1666,6 +1815,50 @@
 </head>
 <body>
   <div id="app-stage">
+    <!-- GERBANG MULTI-LOGIN & DAFTAR AKAUN GURU -->
+    <div id="auth-overlay">
+      <div class="auth-card">
+        <div class="auth-brand-row">
+          <img src="https://i.postimg.cc/cLtDxxVn/Logo-Kalam-Murabbi-2.jpg" alt="Logo Kalam Murabbi" />
+          <div>
+            <h2 style="font-size:17px;font-weight:800;color:#0f172a;">Kalam Murabbi</h2>
+            <p style="font-size:12px;color:#475569;">Papan Putih Digital Guru • Segerak Google Sheet</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-login-mode">Log Masuk Guru</button>
+          <button type="button" class="auth-tab-btn" id="tab-register-mode">Daftar Akaun Baharu</button>
+        </div>
+
+        <form id="auth-form" style="display:flex;flex-direction:column;gap:11px;">
+          <!-- Username hanya dipaparkan semasa Daftar Akaun Baharu -->
+          <div class="auth-field hidden" id="auth-username-group">
+            <label for="auth-username">Username (Dipaparkan selepas log masuk)</label>
+            <input type="text" id="auth-username" placeholder="Contoh: Ustaz Ahmad / Cikgu Aisyah" />
+          </div>
+
+          <div class="auth-field">
+            <label for="auth-phone">No. Telefon</label>
+            <input type="tel" id="auth-phone" placeholder="Contoh: 0123456789" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" placeholder="Masukkan kata laluan anda" required />
+          </div>
+
+          <div id="auth-error-msg" style="display:none;font-size:12px;font-weight:600;color:#dc2626;background:#fef2f2;padding:8px 10px;border-radius:8px;border:1px solid #fecaca;"></div>
+
+          <button type="submit" class="auth-submit-btn" id="auth-submit-btn">Log Masuk ke Papan Putih</button>
+        </form>
+
+        <p style="font-size:11px;color:#64748b;text-align:center;line-height:1.4;">
+          Log masuk menggunakan <strong>No. Telefon</strong> &amp; <strong>Password</strong>. Username anda akan dipaparkan secara automatik selepas berjaya log masuk.
+        </p>
+      </div>
+    </div>
+
     <!-- KANVAS UTAMA -->
     <div id="viewport">
       <div id="canvas-bg"></div>
@@ -1676,7 +1869,14 @@
       <canvas id="ink-canvas"></canvas>
     </div>
 
-    <!-- BAR NAVIGASI ATAS BERKATEGORI (KEMAS TANPA SCROLL KIRI-KANAN) -->
+    <!-- BANNER LANGSUNG VERBAL (SUARA-KE-TEKS BAHASA MELAYU) -->
+    <div id="verbal-live-banner" role="status" aria-live="polite">
+      <span>🎙️ Mendengar Bahasa Melayu...</span>
+      <span id="verbal-interim-text" style="color:#38bdf8;font-style:italic;">Sila bercakap sekarang</span>
+      <button type="button" id="btn-stop-verbal" style="background:#dc2626;color:#ffffff;border:none;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;">Henti</button>
+    </div>
+
+    <!-- BAR NAVIGASI ATAS BERKATEGORI -->
     <header class="top-bar">
       <div class="top-bar-group">
         <div class="brand-badge" title="Kalam Murabbi — Papan Putih Digital Interaktif">
@@ -1687,6 +1887,7 @@
           />
           <span class="brand-title-text">Kalam Murabbi</span>
         </div>
+        <span class="user-chip" id="header-user-chip" title="Akaun Guru Aktif">👤 Guru</span>
         <input
           type="text"
           id="board-title"
@@ -1700,7 +1901,7 @@
         <div class="top-cat-anchor">
           <button class="icon-btn" id="btn-cat-board" title="Kategori Papan, Latar & Fail">📁 Papan ▾</button>
           <div class="top-cat-menu" id="menu-cat-board">
-            <button class="top-menu-item" id="btn-boards-gallery">🗂️ Semua Papan Putih</button>
+            <button class="top-menu-item" id="btn-boards-gallery">🗂️ Semua Papan Putih Saya</button>
             <button class="top-menu-item" id="btn-templates">📋 Galeri Templat</button>
             <button class="top-menu-item" id="btn-bg-toggle">🎨 Latar: Titik</button>
             <div class="top-menu-divider"></div>
@@ -1711,6 +1912,7 @@
             <button class="top-menu-item" id="btn-install-pwa" style="display:none;color:#0f6cbd;">📲 Pasang Aplikasi (PWA)</button>
             <div class="top-menu-divider"></div>
             <button class="top-menu-item" id="btn-clear-all" style="color:#dc2626;">🗑️ Kosongkan Papan</button>
+            <button class="top-menu-item" id="btn-logout-user" style="color:#dc2626;">🚪 Log Keluar Akaun</button>
           </div>
         </div>
 
@@ -1721,7 +1923,6 @@
             <button class="top-menu-item" id="btn-class-header">🏫 Header Kelas (Rumi)</button>
             <button class="top-menu-item" id="btn-class-header-rtl">🕌 Header Kelas (Arab/Jawi)</button>
             <button class="top-menu-item" id="btn-toggle-timer">⏱️ Pemasa Aktiviti</button>
-            <button class="top-menu-item" id="btn-student-boards">👩‍🎓 Papan Murid (<span id="student-count-badge">3</span>)</button>
             <button class="top-menu-item" id="btn-open-poll">📊 Undian Pantas</button>
             <div class="top-menu-divider"></div>
             <div style="display:flex;align-items:center;justify-content:space-around;padding:4px 6px;">
@@ -1735,9 +1936,16 @@
       </div>
 
       <div class="top-bar-group">
+        <!-- Butang Verbal Suara-ke-Teks Bahasa Melayu -->
+        <button class="verbal-btn" id="btn-verbal-bm" title="Verbal BM: Klik lokasi/kotak teks & bercakap Bahasa Melayu untuk menaip automatik">
+          🎙️ Verbal BM
+        </button>
+
         <button class="icon-btn" id="btn-undo" title="Buat Asal (Ctrl+Z)" disabled>↩</button>
         <button class="icon-btn" id="btn-redo" title="Buat Semula (Ctrl+Y)" disabled>↪</button>
+        <button class="icon-btn" id="btn-focus-mode" title="Mod Fokus Pengajaran: Luaskan Ruang Kanvas (Alt+F)">👁️ Fokus</button>
         <button class="icon-btn" id="btn-toggle-orientation" title="Tukar Paparan Telefon: Melintang / Potret">🔄 Melintang</button>
+        <button class="icon-btn" id="btn-fullscreen-toggle" title="Pilihan Skrin Penuh Laptop & Telefon">⛶ Skrin Penuh</button>
         <div class="divider-v"></div>
 
         <!-- Kategori 3: Segerak Google Sheet & Storan -->
@@ -1813,7 +2021,7 @@
     <!-- BAR KONTEKS OBJEK TERAPUNG -->
     <div id="context-toolbar"></div>
 
-    <!-- BUTANG TAMPAL PANTAS TERUS PADA PAPAN PUTIH (SENTUH LAMA / KLIK KANAN) -->
+    <!-- BUTANG TAMPAL PANTAS TERUS PADA PAPAN PUTIH -->
     <div id="canvas-paste-bubble" role="menu" aria-label="Menu Tampal Papan Putih">
       <button type="button" id="btn-direct-canvas-paste">📋 Tampal / Paste</button>
       <button type="button" id="btn-close-paste-bubble" style="background:rgba(255,255,255,0.16);padding:5px 8px;">✕</button>
@@ -1822,7 +2030,7 @@
     <!-- EDITOR TEKS SEBARIS -->
     <textarea id="inline-editor" rows="3"></textarea>
 
-    <!-- PEMBARIS MAYA INTERAKTIF (GAYA MICROSOFT WHITEBOARD) -->
+    <!-- PEMBARIS MAYA INTERAKTIF -->
     <div id="virtual-ruler" aria-label="Pembaris Maya">
       <canvas id="ruler-ticks-canvas" width="680" height="76"></canvas>
       <div class="ruler-rotate-knob" id="ruler-knob-left" title="Seret untuk putar pembaris">↺</div>
@@ -1883,7 +2091,7 @@
     <div class="modal-backdrop" id="templates-modal">
       <div class="modal-card">
         <div class="modal-header">
-          <h3>Pilih Templat Pengajaran & Kolaborasi</h3>
+          <h3>Pilih Templat Pengajaran & Pembentangan</h3>
           <button class="icon-btn" id="btn-close-templates">✕</button>
         </div>
         <div class="templates-grid" id="templates-grid"></div>
@@ -1915,7 +2123,7 @@
 
           <div style="border:1px solid var(--border-subtle);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;">
             <label style="font-size:12px;font-weight:700;color:var(--text-primary);">
-              1. Dokumen PDF (menyokong fail besar 11 MB+), Word (.docx) atau Excel (.xlsx / .csv)
+              1. Dokumen PDF (menyokong fail besar 30 MB - 50 MB+), Word (.docx) atau Excel (.xlsx / .csv)
             </label>
             <input
               type="file"
@@ -1923,7 +2131,13 @@
               accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
               style="font-size:12.5px;user-select:text;-webkit-user-select:text;"
             />
-            <span id="doc-selected-label" style="font-size:11.5px;color:var(--text-secondary);">Tiada fail dokumen dipilih lagi (PDF, Word, Excel terus boleh ditayangkan).</span>
+            <span id="doc-selected-label" style="font-size:11.5px;color:var(--text-secondary);">Tiada fail dokumen dipilih lagi (PDF besar 30 MB+ terus disimpan ke Drive &amp; Sheet).</span>
+            <div id="doc-upload-progress-wrap" style="display:none;flex-direction:column;gap:4px;">
+              <div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                <div id="doc-upload-progress-bar" style="width:0%;height:100%;background:#0f6cbd;transition:width 0.2s ease;"></div>
+              </div>
+              <span id="doc-upload-progress-text" style="font-size:11px;font-weight:700;color:#0f6cbd;">Menyediakan muat naik...</span>
+            </div>
           </div>
 
           <div style="border:1px solid var(--border-subtle);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;">
@@ -1942,26 +2156,6 @@
           <button class="icon-btn" id="btn-cancel-embed">Batal</button>
           <button class="icon-btn primary" id="btn-confirm-embed">Tayangkan di Papan (Done)</button>
         </div>
-      </div>
-    </div>
-
-    <!-- MODAL PAPAN MURID (KOLABORASI KELAS) -->
-    <div class="modal-backdrop" id="student-modal">
-      <div class="modal-card" style="max-width:780px;">
-        <div class="modal-header">
-          <h3>Papan Kerja Murid & Semakan Langsung</h3>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <input
-              type="text"
-              id="new-student-name"
-              placeholder="Nama murid baru..."
-              style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12.5px;user-select:text;-webkit-user-select:text;"
-            />
-            <button class="icon-btn primary" id="btn-add-student">+ Tambah Murid</button>
-            <button class="icon-btn" id="btn-close-student">✕</button>
-          </div>
-        </div>
-        <div class="student-grid" id="student-grid"></div>
       </div>
     </div>
 
@@ -2015,7 +2209,7 @@
             <div id="storage-progress-bar" style="width:100%;height:100%;background:#16a34a;transition:width 0.25s ease, background 0.25s ease;"></div>
           </div>
           <p id="storage-advice-text" style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-            Semua perubahan dan fail besar (PDF, Word, Excel, gambar) disimpan secara automatik &amp; live terus ke Google Sheet serta Google Drive tanpa had localStorage.
+            Semua perubahan dan fail besar (PDF, Word, Excel, gambar) disimpan secara automatik &amp; live terus ke akaun Google Sheet anda.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
             <button class="icon-btn" id="btn-clear-history">Kosongkan Sejarah Undo/Redo</button>
@@ -2039,7 +2233,7 @@
           <input
             type="url"
             id="gas-webapp-url"
-            value="https://script.google.com/macros/s/AKfycby6WZDEKIJUkqikBq8YlZ3FPefRaKwKjpsYjDE3xKUfZ6IUHA0rS176oiX85wV5k7A-/exec"
+            value="https://script.google.com/macros/s/AKfycbzTAZizwDQU9XWpMNHkNrJiJak6u-op2vx-wM8O3NgBynweDmSdPkLdMBol8pYN-VQe/exec"
             placeholder="https://script.google.com/macros/s/.../exec"
             style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;user-select:text;-webkit-user-select:text;"
           />
@@ -2053,7 +2247,7 @@
           </div>
           <div style="border-top:1px solid var(--border-subtle);padding-top:10px;">
             <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text-primary);">
-              Senarai Papan Tersimpan dalam Google Sheet:
+              Senarai Papan Tersimpan dalam Akaun Anda:
             </div>
             <div id="cloud-boards-list" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
           </div>
@@ -2061,12 +2255,12 @@
       </div>
     </div>
 
-    <!-- MODAL GALERI SEMUA PAPAN PUTIH -->
+    <!-- MODAL GALERI SEMUA PAPAN PUTIH MILIK GURU -->
     <div class="modal-backdrop" id="boards-gallery-modal">
       <div class="modal-card" style="max-width:860px;">
         <div class="modal-header">
           <div>
-            <h3>Semua Papan Putih (Google Sheets)</h3>
+            <h3>Semua Papan Putih Saya (<span id="gallery-owner-name">Guru</span>)</h3>
             <p style="font-size:12px;color:var(--text-secondary);margin-top:2px;">
               Urus semua papan putih anda merentas peranti dan buka papan lain bila-bila masa.
             </p>
@@ -2090,12 +2284,12 @@
       "use strict";
 
       /* ========================================================================
-         1. KONFIGURASI & KEADAAN APLIKASI (STATE)
+         1. KONFIGURASI & KEADAAN APLIKASI (STATE + MULTI-LOGIN)
          ======================================================================== */
-      const STORAGE_KEY = "kalam_murabbi_v1";
+      const USER_SESSION_KEY = "kalam_murabbi_user_session_v1";
       const BOARD_META_KEY = "kalam_murabbi_board_meta_v1";
       const CLOUD_CONFIG_KEY = "kalam_murabbi_cloud_v1";
-      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycby6WZDEKIJUkqikBq8YlZ3FPefRaKwKjpsYjDE3xKUfZ6IUHA0rS176oiX85wV5k7A-/exec";
+      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzTAZizwDQU9XWpMNHkNrJiJak6u-op2vx-wM8O3NgBynweDmSdPkLdMBol8pYN-VQe/exec";
 
       const STICKY_COLORS = [
         "#fef08a",
@@ -2146,6 +2340,10 @@
         plain: "Kosong"
       };
 
+      let currentUser = null; // { userId, username, phone }
+      let authMode = "login"; // "login" | "register"
+      let cachedBoardsList = [];
+
       let view = {
         x: 0,
         y: 0,
@@ -2157,16 +2355,11 @@
         bgPattern: "dots",
         objects: [],
         strokes: [],
-        connectors: [],
-        studentBoards: [
-          { id: "st_1", name: "Aiman Hakim", statusKey: "ready", notes: ["Selesai tugasan kumpulan 1"] },
-          { id: "st_2", name: "Nurul Izzah", statusKey: "progress", notes: ["Sedang melakar peta minda"] },
-          { id: "st_3", name: "Daniel Lim", statusKey: "help", notes: ["Perlukan semakan formula"] }
-        ]
+        connectors: []
       };
 
       let currentBoardMeta = {
-        boardId: "board_1",
+        boardId: "",
         updatedAt: ""
       };
 
@@ -2182,6 +2375,7 @@
       let selectedObjectId = null;
       let editingObjectId = null;
       let editingFrameField = "body";
+      let lastClickedWorldPt = null;
 
       let toolSettings = {
         penColor: "#0f172a",
@@ -2260,10 +2454,7 @@
           bgPattern: BG_PATTERNS.includes(rawState.bgPattern) ? rawState.bgPattern : "dots",
           objects: safeObjects,
           strokes: safeStrokes,
-          connectors: safeConnectors,
-          studentBoards: Array.isArray(rawState.studentBoards) && rawState.studentBoards.length > 0
-            ? rawState.studentBoards
-            : state.studentBoards
+          connectors: safeConnectors
         };
 
         let safeView = null;
@@ -2342,6 +2533,24 @@
       /* ========================================================================
          3. RUJUKAN ELEMEN DOM
          ======================================================================== */
+      const authOverlay = document.getElementById("auth-overlay");
+      const authForm = document.getElementById("auth-form");
+      const authUsernameGroup = document.getElementById("auth-username-group");
+      const authUsernameInput = document.getElementById("auth-username");
+      const authPhoneInput = document.getElementById("auth-phone");
+      const authPasswordInput = document.getElementById("auth-password");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+      const authErrorMsg = document.getElementById("auth-error-msg");
+      const tabLoginMode = document.getElementById("tab-login-mode");
+      const tabRegisterMode = document.getElementById("tab-register-mode");
+      const headerUserChip = document.getElementById("header-user-chip");
+      const galleryOwnerName = document.getElementById("gallery-owner-name");
+
+      const btnVerbalBm = document.getElementById("btn-verbal-bm");
+      const verbalLiveBanner = document.getElementById("verbal-live-banner");
+      const verbalInterimText = document.getElementById("verbal-interim-text");
+      const btnStopVerbal = document.getElementById("btn-stop-verbal");
+
       const viewport = document.getElementById("viewport");
       const canvasBg = document.getElementById("canvas-bg");
       const world = document.getElementById("world");
@@ -2371,10 +2580,10 @@
       const embedUrlInput = document.getElementById("embed-url-input");
       const docFileInput = document.getElementById("doc-file-input");
       const docSelectedLabel = document.getElementById("doc-selected-label");
+      const docUploadProgressWrap = document.getElementById("doc-upload-progress-wrap");
+      const docUploadProgressBar = document.getElementById("doc-upload-progress-bar");
+      const docUploadProgressText = document.getElementById("doc-upload-progress-text");
       const mediaTargetFrameSelect = document.getElementById("media-target-frame");
-      const studentModal = document.getElementById("student-modal");
-      const studentGrid = document.getElementById("student-grid");
-      const studentCountBadge = document.getElementById("student-count-badge");
       const pollModal = document.getElementById("poll-modal");
       const presentationBar = document.getElementById("presentation-bar");
       const frameIndicator = document.getElementById("frame-indicator");
@@ -2396,15 +2605,17 @@
       const rulerAngleLabel = document.getElementById("ruler-angle-label");
       const appStage = document.getElementById("app-stage");
       const btnToggleOrientation = document.getElementById("btn-toggle-orientation");
+      const btnFullscreenToggle = document.getElementById("btn-fullscreen-toggle");
+      const btnFocusMode = document.getElementById("btn-focus-mode");
       const canvasPasteBubble = document.getElementById("canvas-paste-bubble");
       const btnDirectCanvasPaste = document.getElementById("btn-direct-canvas-paste");
       const btnClosePasteBubble = document.getElementById("btn-close-paste-bubble");
 
-      let orientationPref = "landscape"; // "landscape" | "portrait"
+      let orientationPref = "landscape";
       let lastPasteWorldCoords = null;
 
       /* ========================================================================
-         4. UTILITI KOORDINAT, ID, ARAB/JAWI & PENYIMPANAN
+         4. UTILITI KOORDINAT, ID, ARAB/JAWI & SESI MULTI-LOGIN
          ======================================================================== */
       function generateId(prefix = "obj") {
         return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -2511,6 +2722,83 @@
         });
       }
 
+      /* Kawalan Skrin Penuh (Full Screen) untuk Laptop & Telefon */
+      function updateFullscreenButtonUi() {
+        const isFs = Boolean(
+          document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            appStage.classList.contains("custom-fullscreen-active")
+        );
+        if (btnFullscreenToggle) {
+          btnFullscreenToggle.textContent = isFs ? "⛶ Keluar Penuh" : "⛶ Skrin Penuh";
+          btnFullscreenToggle.classList.toggle("active-fs", isFs);
+        }
+      }
+
+      async function toggleDeviceFullscreen() {
+        const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const isFallbackFs = appStage.classList.contains("custom-fullscreen-active");
+
+        if (isNativeFs || isFallbackFs) {
+          appStage.classList.remove("custom-fullscreen-active");
+          try {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+          } catch (_) {}
+          updateFullscreenButtonUi();
+          resizeInkCanvas();
+          applyTransform();
+          showToast("Keluar daripada mod skrin penuh");
+        } else {
+          const targetEl = document.documentElement;
+          try {
+            if (targetEl.requestFullscreen) {
+              await targetEl.requestFullscreen();
+            } else if (targetEl.webkitRequestFullscreen) {
+              await targetEl.webkitRequestFullscreen();
+            } else {
+              appStage.classList.add("custom-fullscreen-active");
+            }
+            if (screen.orientation && screen.orientation.lock && window.innerWidth <= 900) {
+              screen.orientation.lock("landscape").catch(() => {});
+            }
+          } catch (_) {
+            appStage.classList.add("custom-fullscreen-active");
+          }
+          updateFullscreenButtonUi();
+          resizeInkCanvas();
+          applyTransform();
+          showToast("Mod Skrin Penuh diaktifkan");
+        }
+      }
+
+      if (btnFullscreenToggle) {
+        btnFullscreenToggle.addEventListener("click", toggleDeviceFullscreen);
+      }
+
+      /* Mod Fokus Pengajaran (Clean Mode) */
+      function toggleFocusMode(forceState) {
+        const nextState = typeof forceState === "boolean" ? forceState : !document.body.classList.contains("focus-mode");
+        document.body.classList.toggle("focus-mode", nextState);
+        if (btnFocusMode) {
+          btnFocusMode.textContent = nextState ? "👁️ Keluar Fokus" : "👁️ Fokus";
+          btnFocusMode.classList.toggle("active-fs", nextState);
+        }
+        resizeInkCanvas();
+        showToast(nextState ? "Mod Fokus Pengajaran aktif (Tekan Alt+F atau butang Fokus untuk kembali)" : "Mod Fokus Pengajaran ditutup");
+      }
+      if (btnFocusMode) {
+        btnFocusMode.addEventListener("click", () => toggleFocusMode());
+      }
+      document.addEventListener("fullscreenchange", () => {
+        updateFullscreenButtonUi();
+        resizeInkCanvas();
+      });
+      document.addEventListener("webkitfullscreenchange", () => {
+        updateFullscreenButtonUi();
+        resizeInkCanvas();
+      });
+
       function showCanvasPasteBubble(clientX, clientY) {
         const stagePt = clientToStageCoords(clientX, clientY);
         const stageDim = getStageSize();
@@ -2565,19 +2853,142 @@
         return ((gasUrlInput && gasUrlInput.value) || cloudConfig.webAppUrl || DEFAULT_GAS_URL).trim();
       }
 
+      function normalizeClientPhone(phone) {
+        let clean = String(phone || "").replace(/[^0-9]/g, "");
+        if (!clean) return "";
+        if (clean.startsWith("60") && clean.length >= 10) {
+          clean = "0" + clean.slice(2);
+        } else if (!clean.startsWith("0") && (clean.length === 9 || clean.length === 10)) {
+          clean = "0" + clean;
+        }
+        return clean;
+      }
+
+      function writeSessionIdbBackup(userObj) {
+        try {
+          if (!window.indexedDB) return;
+          const req = indexedDB.open("kalam_murabbi_auth_db", 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("session")) {
+              db.createObjectStore("session");
+            }
+          };
+          req.onsuccess = () => {
+            try {
+              const db = req.result;
+              const tx = db.transaction("session", "readwrite");
+              if (userObj) {
+                tx.objectStore("session").put(userObj, "active_user");
+              } else {
+                tx.objectStore("session").delete("active_user");
+              }
+            } catch (_) {}
+          };
+        } catch (_) {}
+      }
+
+      function readSessionIdbBackup() {
+        return new Promise((resolve) => {
+          try {
+            if (!window.indexedDB) {
+              resolve(null);
+              return;
+            }
+            const req = indexedDB.open("kalam_murabbi_auth_db", 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains("session")) {
+                db.createObjectStore("session");
+              }
+            };
+            req.onsuccess = () => {
+              try {
+                const db = req.result;
+                const tx = db.transaction("session", "readonly");
+                const getReq = tx.objectStore("session").get("active_user");
+                getReq.onsuccess = () => resolve(getReq.result || null);
+                getReq.onerror = () => resolve(null);
+              } catch (_) {
+                resolve(null);
+              }
+            };
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function loadUserSession() {
+        try {
+          const raw = localStorage.getItem(USER_SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.username && parsed.phone) {
+              currentUser = parsed;
+              return;
+            }
+          }
+        } catch (_) {}
+
+        const idbUser = await readSessionIdbBackup();
+        if (idbUser && idbUser.username && idbUser.phone) {
+          currentUser = idbUser;
+          try {
+            localStorage.setItem(USER_SESSION_KEY, JSON.stringify(idbUser));
+          } catch (_) {}
+        }
+      }
+
+      function saveUserSession(userObj) {
+        currentUser = userObj;
+        try {
+          localStorage.setItem(USER_SESSION_KEY, JSON.stringify(userObj));
+        } catch (_) {}
+        writeSessionIdbBackup(userObj);
+        updateUserHeaderUi();
+      }
+
+      function clearUserSession() {
+        currentUser = null;
+        cachedBoardsList = [];
+        try {
+          localStorage.removeItem(USER_SESSION_KEY);
+          localStorage.removeItem(BOARD_META_KEY);
+        } catch (_) {}
+        writeSessionIdbBackup(null);
+      }
+
+      function updateUserHeaderUi() {
+        if (!currentUser) return;
+        if (headerUserChip) {
+          headerUserChip.textContent = `👤 ${currentUser.username}`;
+          headerUserChip.title = `Log masuk sebagai ${currentUser.username} (${currentUser.phone})`;
+        }
+        if (galleryOwnerName) {
+          galleryOwnerName.textContent = currentUser.username;
+        }
+      }
+
       function loadCurrentBoardMeta() {
         try {
           const raw = localStorage.getItem(BOARD_META_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.boardId) {
-              currentBoardMeta = parsed;
+              if (!currentUser || !parsed.username || parsed.username.toLowerCase() === currentUser.username.toLowerCase()) {
+                currentBoardMeta = parsed;
+              }
             }
           }
         } catch (_) {}
       }
 
       function saveCurrentBoardMeta() {
+        if (currentUser) {
+          currentBoardMeta.username = currentUser.username;
+        }
         try {
           localStorage.setItem(BOARD_META_KEY, JSON.stringify(currentBoardMeta));
         } catch (_) {}
@@ -2603,10 +3014,6 @@
         } catch (_) {}
       }
 
-      function loadFromStorage() {
-        // Mod 100% Live Google Sheet: tidak menyimpan data kanvas ke localStorage supaya tiada had kuota
-      }
-
       function updateStorageMetrics() {
         if (storagePercentEl) storagePercentEl.textContent = "Live";
         const detailEl = document.getElementById("storage-detail-text");
@@ -2616,18 +3023,60 @@
       }
 
       let saveTimeout = null;
+      let pendingSyncQueue = null;
+      let syncRetryCount = 0;
+      let syncRetryTimer = null;
+
       function scheduleSave() {
         updateStorageMetrics();
+        if (!currentUser) return;
+        pendingSyncQueue = {
+          boardId: currentBoardMeta.boardId || `board_${Date.now().toString(36)}`,
+          username: currentUser.username,
+          phone: currentUser.phone,
+          title: state.title || "Whiteboard 1",
+          state: JSON.parse(JSON.stringify(state)),
+          view: { ...view },
+          queuedAt: Date.now()
+        };
         setSyncUiState("dirty", "Perlu Simpan ▾");
         clearTimeout(saveTimeout);
         saveTimeout = setTimeout(() => {
           saveBoardToGoogleSheet(true);
-        }, 1800);
+        }, 1200);
       }
 
       async function saveBoardToGoogleSheet(silent = false) {
         const url = getActiveGasUrl();
-        if (!url || isSyncingToSheet) return;
+        if (!url || !currentUser) return;
+        if (isSyncingToSheet) {
+          // Pastikan perubahan terbaharu kekal dalam barisan gilir untuk dihantar selepas sesi semasa tamat
+          pendingSyncQueue = {
+            boardId: currentBoardMeta.boardId || `board_${Date.now().toString(36)}`,
+            username: currentUser.username,
+            phone: currentUser.phone,
+            title: state.title || "Whiteboard 1",
+            state: JSON.parse(JSON.stringify(state)),
+            view: { ...view },
+            queuedAt: Date.now()
+          };
+          return;
+        }
+        if (!currentBoardMeta.boardId) {
+          currentBoardMeta.boardId = `board_${Date.now().toString(36)}`;
+        }
+        const job = pendingSyncQueue || {
+          boardId: currentBoardMeta.boardId,
+          username: currentUser.username,
+          phone: currentUser.phone,
+          title: state.title || "Whiteboard 1",
+          state: JSON.parse(JSON.stringify(state)),
+          view: { ...view },
+          queuedAt: Date.now()
+        };
+        pendingSyncQueue = null;
+        clearTimeout(syncRetryTimer);
+
         isSyncingToSheet = true;
         setSyncUiState("syncing", "Menyegerak...");
         try {
@@ -2636,37 +3085,162 @@
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               action: "saveBoard",
-              boardId: currentBoardMeta.boardId,
-              title: state.title || "Whiteboard 1",
-              state,
-              view,
-              studentBoards: state.studentBoards
+              boardId: job.boardId,
+              username: job.username,
+              phone: job.phone,
+              title: job.title,
+              state: job.state,
+              view: job.view
             })
           });
           const data = await res.json();
           if (data.status === "success") {
+            syncRetryCount = 0;
             currentBoardMeta.updatedAt = data.updatedAt || new Date().toLocaleString("ms-MY");
             saveCurrentBoardMeta();
             setSyncUiState("synced", "Live: Sheet ✓");
             if (cloudStatusMsg) {
-              cloudStatusMsg.textContent = `Tersimpan pada ${currentBoardMeta.updatedAt}`;
+              cloudStatusMsg.textContent = `Tersimpan (${currentUser.username}) pada ${currentBoardMeta.updatedAt}`;
             }
-            if (!silent) showToast("Berjaya disimpan ke Google Sheet & Drive!");
+            if (!silent) showToast("Berjaya disimpan ke akaun Google Sheet anda!");
           } else {
             throw new Error(data.message || "Gagal menyimpan.");
           }
         } catch (err) {
-          setSyncUiState("error", "Ralat Segerak ▾");
-          if (!silent) showToast("Ralat segerak: " + err.message);
+          // Masukkan semula ke barisan gilir & cuba semula secara automatik (exponential backoff)
+          if (!pendingSyncQueue) pendingSyncQueue = job;
+          syncRetryCount = Math.min(syncRetryCount + 1, 5);
+          const backoffMs = Math.min(30000, 2000 * Math.pow(2, syncRetryCount - 1));
+          setSyncUiState("error", `Cuba Semula (${Math.round(backoffMs / 1000)}s) ▾`);
+          if (!silent) showToast("Ralat segerak (" + err.message + ") — akan cuba semula automatik.");
+          syncRetryTimer = setTimeout(() => {
+            if (pendingSyncQueue) saveBoardToGoogleSheet(true);
+          }, backoffMs);
         } finally {
           isSyncingToSheet = false;
+          if (pendingSyncQueue && syncRetryCount === 0) {
+            saveBoardToGoogleSheet(true);
+          }
         }
       }
+
+      window.addEventListener("online", () => {
+        if (pendingSyncQueue) {
+          showToast("Sambungan internet pulih — menyegerak perubahan tertangguh...");
+          saveBoardToGoogleSheet(true);
+        }
+      });
+
+      /* ========================================================================
+         5. PENGENDALIAN BORANG MULTI-LOGIN & GALERI PAPAN MILIK GURU
+         ======================================================================== */
+      function switchAuthMode(mode) {
+        authMode = mode;
+        authErrorMsg.style.display = "none";
+        if (mode === "register") {
+          tabRegisterMode.classList.add("active");
+          tabLoginMode.classList.remove("active");
+          authUsernameGroup.classList.remove("hidden");
+          authUsernameInput.required = true;
+          authSubmitBtn.textContent = "Daftar Akaun & Masuk";
+        } else {
+          tabLoginMode.classList.add("active");
+          tabRegisterMode.classList.remove("active");
+          authUsernameGroup.classList.add("hidden");
+          authUsernameInput.required = false;
+          authSubmitBtn.textContent = "Log Masuk ke Papan Putih";
+        }
+      }
+
+      tabLoginMode.addEventListener("click", () => switchAuthMode("login"));
+      tabRegisterMode.addEventListener("click", () => switchAuthMode("register"));
+
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = (authUsernameInput.value || "").trim();
+        const phone = normalizeClientPhone(authPhoneInput.value || "");
+        const password = (authPasswordInput.value || "").trim();
+
+        if (authMode === "register" && !username) {
+          authErrorMsg.textContent = "Sila masukkan Username untuk pendaftaran akaun baharu.";
+          authErrorMsg.style.display = "block";
+          return;
+        }
+
+        if (!phone || !password) {
+          authErrorMsg.textContent = "Sila isi No. Telefon dan Password.";
+          authErrorMsg.style.display = "block";
+          return;
+        }
+
+        const url = getActiveGasUrl();
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = authMode === "register" ? "Mendaftarkan Akaun..." : "Menyemak Akaun...";
+        authErrorMsg.style.display = "none";
+
+        try {
+          const payload =
+            authMode === "register"
+              ? { action: "registerUser", username, phone, password }
+              : { action: "loginUser", phone, password };
+
+          let data = null;
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              redirect: "follow",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            data = await res.json();
+          } catch (_) {
+            data = null;
+          }
+
+          // Jika pelayar peranti lain menukar POST redirect atau memulangkan "Tindakan tidak dikenali", cuba laluan GET terus
+          if (!data || (data.status === "error" && String(data.message || "").includes("Tindakan tidak dikenali"))) {
+            const qsParams = new URLSearchParams(payload);
+            const fallbackRes = await fetch(`${url}?${qsParams.toString()}`, {
+              method: "GET",
+              redirect: "follow"
+            });
+            data = await fallbackRes.json();
+          }
+
+          if (!data || data.status !== "success" || !data.user) {
+            throw new Error((data && data.message) || "Log masuk gagal.");
+          }
+
+          saveUserSession(data.user);
+          cachedBoardsList = Array.isArray(data.boards) ? data.boards : [];
+          authOverlay.classList.add("hidden");
+          showToast(data.message || `Selamat datang, ${data.user.username}!`);
+
+          if (cachedBoardsList.length > 0) {
+            await switchToWhiteboard(cachedBoardsList[0].boardId, true);
+          } else {
+            setupDefaultWelcomeBoard();
+            currentBoardMeta = {
+              boardId: `board_${Date.now().toString(36)}`,
+              username: data.user.username,
+              updatedAt: new Date().toLocaleString("ms-MY")
+            };
+            saveCurrentBoardMeta();
+            saveBoardToGoogleSheet(true);
+          }
+        } catch (err) {
+          authErrorMsg.textContent = err.message;
+          authErrorMsg.style.display = "block";
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = authMode === "register" ? "Daftar Akaun & Masuk" : "Log Masuk ke Papan Putih";
+        }
+      });
 
       function renderBoardsGallery(boards = []) {
         if (!boardsGalleryContainer) return;
         const list = [...boards];
-        if (!list.some((b) => String(b.boardId) === String(currentBoardMeta.boardId))) {
+        if (currentBoardMeta.boardId && !list.some((b) => String(b.boardId) === String(currentBoardMeta.boardId))) {
           list.unshift({
             boardId: currentBoardMeta.boardId,
             title: state.title || "Whiteboard 1",
@@ -2711,24 +3285,25 @@
       }
 
       async function fetchBoardsListForGallery() {
-        renderBoardsGallery([]);
+        renderBoardsGallery(cachedBoardsList);
         const url = getActiveGasUrl();
-        if (!url) return;
+        if (!url || !currentUser) return;
 
         try {
-          const res = await fetch(`${url}?action=list`);
+          const qs = `action=list&username=${encodeURIComponent(currentUser.username)}&phone=${encodeURIComponent(currentUser.phone)}`;
+          const res = await fetch(`${url}?${qs}`);
           const data = await res.json();
           if (data.status === "success" && Array.isArray(data.boards)) {
+            cachedBoardsList = data.boards;
             renderBoardsGallery(data.boards);
           }
         } catch (_) {
-          showToast("Memaparkan papan semasa (sambungan Google Sheets tidak aktif).");
+          showToast("Memaparkan senarai papan sedia ada.");
         }
       }
 
       async function createNewWhiteboard() {
-        const url = getActiveGasUrl();
-        if (url) {
+        if (getActiveGasUrl() && currentUser) {
           await saveBoardToGoogleSheet(true);
         }
 
@@ -2738,6 +3313,7 @@
 
         currentBoardMeta = {
           boardId: newBoardId,
+          username: currentUser ? currentUser.username : "",
           updatedAt: new Date().toLocaleString("ms-MY")
         };
         saveCurrentBoardMeta();
@@ -2754,14 +3330,13 @@
               width: 680,
               height: 430,
               text: "Bingkai 1",
-              bodyText: "Klik dua kali di sini untuk menaip nota slaid atau masukkan jadual dan gambar...",
+              bodyText: "Klik dua kali di sini atau tekan Verbal BM untuk menaip nota slaid...",
               zIndex: 0,
               locked: false
             }
           ],
           strokes: [],
-          connectors: [],
-          studentBoards: state.studentBoards
+          connectors: []
         };
 
         view = { x: 0, y: 0, scale: 1 };
@@ -2778,22 +3353,18 @@
         scheduleSave();
 
         boardsGalleryModal.classList.remove("open");
-        showToast(`Papan baharu "${newTitle}" dicipta & disegerakkan secara live!`);
-        if (url) {
-          saveBoardToGoogleSheet(true);
-        }
+        showToast(`Papan baharu "${newTitle}" dicipta!`);
+        saveBoardToGoogleSheet(true);
       }
 
-      async function switchToWhiteboard(targetBoardId) {
+      async function switchToWhiteboard(targetBoardId, silent = false) {
         const url = getActiveGasUrl();
-        if (!url) {
-          showToast("URL Google Apps Script diperlukan untuk memuatkan papan lain.");
-          return;
-        }
+        if (!url || !currentUser) return;
 
-        showToast("Memuatkan papan dari Google Sheets...");
+        if (!silent) showToast("Memuatkan papan dari Google Sheets...");
         try {
-          const res = await fetch(`${url}?action=load&boardId=${encodeURIComponent(targetBoardId)}`);
+          const qs = `action=load&boardId=${encodeURIComponent(targetBoardId)}&username=${encodeURIComponent(currentUser.username)}&phone=${encodeURIComponent(currentUser.phone)}`;
+          const res = await fetch(`${url}?${qs}`);
           const data = await res.json();
           if (data.status !== "success" || !data.board) {
             throw new Error(data.message || "Papan tidak ditemui.");
@@ -2805,20 +3376,17 @@
             bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
             objects: (payload.state && payload.state.objects) || [],
             strokes: (payload.state && payload.state.strokes) || [],
-            connectors: (payload.state && payload.state.connectors) || [],
-            studentBoards:
-              Array.isArray(data.studentBoards) && data.studentBoards.length > 0
-                ? data.studentBoards
-                : state.studentBoards
+            connectors: (payload.state && payload.state.connectors) || []
           };
 
           const validation = validateAndSanitizeBoardState(rawCandidate, payload.view);
           if (!validation.ok) {
-            throw new Error(validation.reason || "Data papan dari Google Sheet tidak lengkap.");
+            throw new Error(validation.reason || "Data papan tidak lengkap.");
           }
 
           currentBoardMeta = {
             boardId: data.board.boardId,
+            username: currentUser.username,
             updatedAt: data.board.updatedAt || new Date().toLocaleString("ms-MY")
           };
           saveCurrentBoardMeta();
@@ -2840,31 +3408,36 @@
           setSyncUiState("synced", "Live: Sheet ✓");
 
           boardsGalleryModal.classList.remove("open");
-          showToast(`Berjaya bertukar ke "${state.title}".`);
+          if (!silent) showToast(`Berjaya membuka "${state.title}".`);
         } catch (err) {
           setSyncUiState("error", "Ralat Muat ▾");
-          showToast("Gagal membuka papan: " + err.message);
+          if (!silent) showToast("Gagal membuka papan: " + err.message);
         }
       }
 
       async function deleteWhiteboardFromSheet(targetBoardId, title) {
         if (targetBoardId === currentBoardMeta.boardId) {
-          showToast("Tidak boleh memadam papan yang sedang dibuka. Cipta atau buka papan lain dahulu.");
+          showToast("Tidak boleh memadam papan yang sedang dibuka.");
           return;
         }
         const url = getActiveGasUrl();
-        if (!url) return;
+        if (!url || !currentUser) return;
 
-        showToast(`Memadam "${title}" dari Google Sheets...`);
+        showToast(`Memadam "${title}"...`);
         try {
           const res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "deleteBoard", boardId: targetBoardId })
+            body: JSON.stringify({
+              action: "deleteBoard",
+              boardId: targetBoardId,
+              username: currentUser.username
+            })
           });
           const data = await res.json();
           if (data.status === "success") {
-            showToast(`"${title}" telah dipadam dari Google Sheets.`);
+            cachedBoardsList = cachedBoardsList.filter((b) => String(b.boardId) !== String(targetBoardId));
+            showToast(`"${title}" telah dipadam.`);
             fetchBoardsListForGallery();
           } else {
             throw new Error(data.message || "Gagal memadam.");
@@ -2875,7 +3448,175 @@
       }
 
       /* ========================================================================
-         7. SEJARAH UNDO / REDO (DEEP CLONE)
+         6. FITUR VERBAL (SUARA-KE-TEKS BAHASA MELAYU MALAYSIA ms-MY)
+         ======================================================================== */
+      let speechRecognition = null;
+      let isVerbalListening = false;
+      let verbalTargetObjectId = null;
+      let verbalTargetWorldPt = null;
+
+      function normalizeMalayText(rawTranscript) {
+        let t = String(rawTranscript || "").trim();
+        if (!t) return "";
+        t = t
+          .replace(/\bgue\b/gi, "saya")
+          .replace(/\bnggak\b|\bngga\b|\bgak\b/gi, "tidak")
+          .replace(/\budah\b/gi, "sudah")
+          .replace(/\bbanget\b/gi, "sangat");
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      }
+
+      function appendVerbalTranscriptToTarget(spokenText) {
+        const clean = normalizeMalayText(spokenText);
+        if (!clean) return;
+
+        if (editingObjectId && inlineEditor.style.display === "block") {
+          const cur = inlineEditor.value.trim();
+          inlineEditor.value = cur ? `${cur} ${clean}` : clean;
+          applyTextDirection(inlineEditor, inlineEditor.value);
+          showToast(`Verbal BM: "${clean}"`);
+          return;
+        }
+
+        const targetObj = verbalTargetObjectId
+          ? state.objects.find((o) => o.id === verbalTargetObjectId)
+          : selectedObjectId
+          ? state.objects.find((o) => o.id === selectedObjectId)
+          : null;
+
+        if (targetObj && !targetObj.locked && ["text", "sticky", "shape", "frame"].includes(targetObj.type)) {
+          pushHistory();
+          if (targetObj.type === "frame") {
+            const cur = (targetObj.bodyText || "").trim();
+            targetObj.bodyText = cur ? `${cur}\n${clean}` : clean;
+          } else {
+            const cur = (targetObj.text || "").trim();
+            const isPlaceholder = cur === "Teks baharu" || cur === "Nota baharu...";
+            targetObj.text = !cur || isPlaceholder ? clean : `${cur} ${clean}`;
+          }
+          renderObjects();
+          scheduleSave();
+          showToast(`Teks verbal dimasukkan ke objek dipilih!`);
+          return;
+        }
+
+        pushHistory();
+        const stageDim = getStageSize();
+        const pt = verbalTargetWorldPt ||
+          lastClickedWorldPt || {
+            x: (stageDim.width / 2 - view.x) / view.scale - 140,
+            y: (stageDim.height / 2 - view.y) / view.scale - 30
+          };
+        const estW = Math.min(460, Math.max(240, clean.length * 9 + 40));
+        const enclosingFrame = findEnclosingFrameForRect(pt.x, pt.y, estW, 56);
+        const newTextObj = {
+          id: generateId("text"),
+          type: "text",
+          x: pt.x,
+          y: pt.y,
+          width: estW,
+          height: 56,
+          text: clean,
+          parentFrameId: enclosingFrame ? enclosingFrame.id : null,
+          zIndex: getNextZIndex()
+        };
+        state.objects.push(newTextObj);
+        selectObject(newTextObj.id);
+        verbalTargetObjectId = newTextObj.id;
+        scheduleSave();
+        showToast(`Verbal BM ditulis di papan: "${clean}"`);
+      }
+
+      function stopVerbalRecognition() {
+        isVerbalListening = false;
+        btnVerbalBm.classList.remove("listening");
+        btnVerbalBm.textContent = "🎙️ Verbal BM";
+        verbalLiveBanner.classList.remove("open");
+        if (speechRecognition) {
+          try {
+            speechRecognition.stop();
+          } catch (_) {}
+        }
+      }
+
+      function startVerbalRecognition() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast("Pelayar ini tidak menyokong pengecaman suara. Gunakan Google Chrome atau Edge.");
+          return;
+        }
+
+        if (isVerbalListening) {
+          stopVerbalRecognition();
+          return;
+        }
+
+        verbalTargetObjectId = selectedObjectId;
+        verbalTargetWorldPt = lastClickedWorldPt;
+
+        speechRecognition = new SpeechRec();
+        speechRecognition.lang = "ms-MY";
+        speechRecognition.continuous = false;
+        speechRecognition.interimResults = true;
+        speechRecognition.maxAlternatives = 1;
+
+        speechRecognition.onstart = () => {
+          isVerbalListening = true;
+          btnVerbalBm.classList.add("listening");
+          btnVerbalBm.textContent = "⏹️ Sedang Dengar...";
+          verbalInterimText.textContent = "Sila bercakap dalam Bahasa Melayu...";
+          verbalLiveBanner.classList.add("open");
+        };
+
+        speechRecognition.onresult = (event) => {
+          let interim = "";
+          let finalTranscript = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) {
+              finalTranscript += res[0].transcript;
+            } else {
+              interim += res[0].transcript;
+            }
+          }
+          if (interim) {
+            verbalInterimText.textContent = interim;
+          }
+          if (finalTranscript.trim()) {
+            appendVerbalTranscriptToTarget(finalTranscript);
+          }
+        };
+
+        speechRecognition.onerror = (event) => {
+          stopVerbalRecognition();
+          if (event.error === "not-allowed") {
+            showToast("Sila benarkan akses mikrofon pada pelayar untuk menggunakan Verbal BM.");
+          } else if (event.error !== "aborted") {
+            showToast("Pengecaman suara terhenti (" + event.error + "). Cuba tekan Verbal BM semula.");
+          }
+        };
+
+        speechRecognition.onend = () => {
+          stopVerbalRecognition();
+        };
+
+        try {
+          speechRecognition.start();
+        } catch (err) {
+          stopVerbalRecognition();
+          showToast("Tidak dapat memulakan mikrofon: " + err.message);
+        }
+      }
+
+      if (btnVerbalBm) {
+        btnVerbalBm.addEventListener("click", startVerbalRecognition);
+      }
+      if (btnStopVerbal) {
+        btnStopVerbal.addEventListener("click", stopVerbalRecognition);
+      }
+
+      /* ========================================================================
+         7. SEJARAH UNDO / REDO
          ======================================================================== */
       function pushHistory() {
         const snapshot = JSON.stringify({
@@ -3036,7 +3777,7 @@
       }
 
       /* ========================================================================
-         9. PEMBARIS MAYA INTERAKTIF (GAYA MICROSOFT WHITEBOARD)
+         9. PEMBARIS MAYA INTERAKTIF
          ======================================================================== */
       function renderRulerTicks() {
         const ctx = rulerTicksCanvas.getContext("2d");
@@ -3127,7 +3868,7 @@
       }
 
       /* ========================================================================
-         10. ENJIN DAKWAT & LUKISAN BEBAS (CANVAS 2D SMOOTH STROKE)
+         10. ENJIN DAKWAT & LUKISAN BEBAS
          ======================================================================== */
       function resizeInkCanvas() {
         const dpr = window.devicePixelRatio || 1;
@@ -3255,13 +3996,6 @@
             textDiv.textContent = obj.text || "";
             applyTextStyling(textDiv, obj, obj.text || "");
             el.appendChild(textDiv);
-
-            if (obj.author) {
-              const authorDiv = document.createElement("div");
-              authorDiv.className = "wb-sticky-author";
-              authorDiv.textContent = obj.author;
-              el.appendChild(authorDiv);
-            }
           } else if (obj.type === "text") {
             el.classList.add("wb-text");
             if (obj.isClassHeader) el.classList.add("class-header-field");
@@ -3356,21 +4090,92 @@
                 : obj.docKind === "excel"
                 ? "📗 EXCEL"
                 : "🎬 EMBED";
-            header.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${kindBadge} • ${escapeHtml(obj.title || "Media Terbenam")}</span><span>⋮⋮ Seret</span>`;
-            el.appendChild(header);
 
-            if (obj.docHtml) {
-              const docContainer = document.createElement("div");
-              docContainer.className = "wb-doc-viewer";
-              docContainer.innerHTML = obj.docHtml;
-              docContainer.addEventListener("pointerdown", (e) => e.stopPropagation());
-              el.appendChild(docContainer);
-            } else {
+            const titleSpan = document.createElement("span");
+            titleSpan.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;";
+            titleSpan.textContent = `${kindBadge} • ${obj.title || "Media Terbenam"}`;
+
+            const actionsWrap = document.createElement("div");
+            actionsWrap.className = "wb-embed-actions";
+
+            const noteBtn = document.createElement("button");
+            noteBtn.type = "button";
+            noteBtn.className = "wb-embed-mini-btn";
+            noteBtn.textContent = "🔖 Penanda";
+            noteBtn.title = "Tambah / Ubah Penanda Halaman atau Topik Dokumen";
+            noteBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+            noteBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const currentNote = obj.docBookmarkNote || "";
+              const nextNote = window.prompt("Masukkan penanda halaman / topik (cth: Muka Surat 14 - Bab 3):", currentNote);
+              if (nextNote !== null) {
+                pushHistory();
+                obj.docBookmarkNote = nextNote.trim();
+                renderObjects();
+              }
+            });
+            actionsWrap.appendChild(noteBtn);
+
+            if (obj.embedUrl) {
+              const reloadBtn = document.createElement("button");
+              reloadBtn.type = "button";
+              reloadBtn.className = "wb-embed-mini-btn";
+              reloadBtn.textContent = "↻";
+              reloadBtn.title = "Muat Semula Paparan Dokumen/Video";
+
+              const openTabBtn = document.createElement("button");
+              openTabBtn.type = "button";
+              openTabBtn.className = "wb-embed-mini-btn";
+              openTabBtn.textContent = "↗ Tab";
+              openTabBtn.title = "Buka Skrin Penuh di Tab Baharu";
+              openTabBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+              openTabBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                window.open(obj.embedUrl, "_blank", "noopener,noreferrer");
+              });
+
+              actionsWrap.appendChild(reloadBtn);
+              actionsWrap.appendChild(openTabBtn);
+              header.appendChild(titleSpan);
+              header.appendChild(actionsWrap);
+              el.appendChild(header);
+
+              if (obj.docBookmarkNote) {
+                const noteStrip = document.createElement("div");
+                noteStrip.className = "wb-embed-note-strip";
+                noteStrip.innerHTML = `<span>🔖 ${escapeHtml(obj.docBookmarkNote)}</span>`;
+                el.appendChild(noteStrip);
+              }
+
               const iframe = document.createElement("iframe");
               iframe.src = obj.embedUrl;
               iframe.setAttribute("allowfullscreen", "true");
               iframe.setAttribute("loading", "lazy");
+              reloadBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+              reloadBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const base = obj.embedUrl.split("#")[0];
+                iframe.src = base + (base.includes("?") ? "&" : "?") + "t=" + Date.now();
+                showToast("Memuat semula paparan dokumen...");
+              });
               el.appendChild(iframe);
+            } else {
+              header.appendChild(titleSpan);
+              header.appendChild(actionsWrap);
+              el.appendChild(header);
+
+              if (obj.docBookmarkNote) {
+                const noteStrip = document.createElement("div");
+                noteStrip.className = "wb-embed-note-strip";
+                noteStrip.innerHTML = `<span>🔖 ${escapeHtml(obj.docBookmarkNote)}</span>`;
+                el.appendChild(noteStrip);
+              }
+
+              const docContainer = document.createElement("div");
+              docContainer.className = "wb-doc-viewer";
+              docContainer.innerHTML = obj.docHtml || "";
+              docContainer.addEventListener("pointerdown", (e) => e.stopPropagation());
+              el.appendChild(docContainer);
             }
           } else if (obj.type === "poll") {
             el.classList.add("wb-sticky");
@@ -3452,7 +4257,7 @@
       }
 
       /* ========================================================================
-         12. BAR KONTEKS OBJEK & SUNTTINGAN TEKS SEBARIS
+         12. BAR KONTEKS OBJEK & SUNTINGAN TEKS SEBARIS
          ======================================================================== */
       function selectObject(id) {
         selectedObjectId = id;
@@ -3513,7 +4318,8 @@
 
         html += `
           <button class="ctx-btn" data-ctx-action="duplicate">❐ Salin</button>
-          <button class="ctx-btn" data-ctx-action="front">⬆ Hadapan</button>
+          <button class="ctx-btn" data-ctx-action="front">⬆ Depan</button>
+          <button class="ctx-btn" data-ctx-action="back">⬇ Belakang</button>
           <button class="ctx-btn" data-ctx-action="lock">${obj.locked ? "🔒 Buka" : "🔓 Kunci"}</button>
           <button class="ctx-btn danger" data-ctx-action="delete">🗑 Padam</button>
         `;
@@ -3596,18 +4402,18 @@
       });
 
       /* ========================================================================
-         13. TEMPLAT PENGAJARAN & KOLABORASI
+         13. TEMPLAT PENGAJARAN & PEMBENTANGAN
          ======================================================================== */
       const TEMPLATES = [
         {
           id: "brainstorm",
           title: "Sesi Sumbang Saran",
-          desc: "Tiga lajur idea utama dengan nota pelekit berwarna untuk aktiviti berkumpulan.",
+          desc: "Tiga lajur idea utama dengan nota pelekit berwarna untuk aktiviti pengajaran.",
           build: () => {
             const cols = [
               { title: "Idea Utama", color: "#fef08a", x: 100 },
               { title: "Perbincangan", color: "#bae6fd", x: 420 },
-              { title: "Tindakan Segera", color: "#bbf7d0", x: 740 }
+              { title: "Rumusan", color: "#bbf7d0", x: 740 }
             ];
             const objs = [];
             cols.forEach((c) => {
@@ -3629,7 +4435,7 @@
                 width: 220,
                 height: 160,
                 color: c.color,
-                text: "Klik dua kali untuk menaip nota...",
+                text: "Klik dua kali atau guna Verbal BM...",
                 zIndex: 2
               });
             });
@@ -3696,8 +4502,8 @@
         },
         {
           id: "exit_ticket",
-          title: "Tiket Keluar Kelas (Exit Ticket)",
-          desc: "Refleksi pantas murid di akhir sesi pengajaran dan pembelajaran.",
+          title: "Nota Rumusan Pengajaran",
+          desc: "Susunan objektif dan rumusan pelajaran di papan putih.",
           build: () => [
             {
               id: generateId("text"),
@@ -3706,7 +4512,7 @@
               y: 70,
               width: 520,
               height: 50,
-              text: "Tiket Keluar — Refleksi Pembelajaran Hari Ini",
+              text: "Objektif & Rumusan Pembelajaran Hari Ini",
               zIndex: 1
             },
             {
@@ -3717,7 +4523,7 @@
               width: 240,
               height: 220,
               color: "#bbf7d0",
-              text: "1. Perkara baharu yang saya pelajari hari ini...",
+              text: "1. Isi penting pertama...",
               zIndex: 2
             },
             {
@@ -3728,7 +4534,7 @@
               width: 240,
               height: 220,
               color: "#fef08a",
-              text: "2. Satu soalan yang masih ingin saya ketahui...",
+              text: "2. Latihan pengukuhan...",
               zIndex: 2
             }
           ]
@@ -3808,7 +4614,6 @@
         clearLongPressTimer();
         activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
 
-        // Gestur 2 Jari Automatik pada Telefon & Tablet (Pinch-to-Zoom + Geser Kanvas)
         if (activePointers.size === 2) {
           if (dragState && dragState.mode === "draw" && dragState.stroke && dragState.stroke.points.length <= 3) {
             historyStack.pop();
@@ -3832,6 +4637,8 @@
         if (pinchState) return;
 
         const stagePt = clientToStageCoords(e.clientX, e.clientY);
+        const worldPt = screenToWorld(e.clientX, e.clientY);
+        lastClickedWorldPt = worldPt;
 
         if (e.button === 1 || (e.button === 0 && e.altKey)) {
           dragState = {
@@ -3846,8 +4653,6 @@
         if (editingObjectId) {
           closeInlineEditor();
         }
-
-        const worldPt = screenToWorld(e.clientX, e.clientY);
 
         if (activeTool === "hand") {
           dragState = {
@@ -3973,7 +4778,6 @@
           return;
         }
 
-        // Alat Pilih (Select): Sentuh objek untuk alih, atau guna 1 jari telunjuk di ruang kosong untuk geser ke atas/bawah/kiri/kanan
         const objEl = e.target.closest(".wb-object");
         if (objEl) {
           const objId = objEl.dataset.id;
@@ -4025,7 +4829,6 @@
             moved: false
           };
 
-          // Tekan lama (Long Press) di atas kanvas akan terus memaparkan butang Paste
           longPressTimer = setTimeout(() => {
             if (dragState && dragState.mode === "pan" && !dragState.moved) {
               dragState = null;
@@ -4105,12 +4908,8 @@
           let newW = dragState.origW;
           let newH = dragState.origH;
 
-          if (d.includes("e")) {
-            newW = Math.max(minW, dragState.origW + dx);
-          }
-          if (d.includes("s")) {
-            newH = Math.max(minH, dragState.origH + dy);
-          }
+          if (d.includes("e")) newW = Math.max(minW, dragState.origW + dx);
+          if (d.includes("s")) newH = Math.max(minH, dragState.origH + dy);
           if (d.includes("w")) {
             const proposedW = dragState.origW - dx;
             if (proposedW >= minW) {
@@ -4205,9 +5004,7 @@
 
         if (dragState.mode === "pan") {
           viewport.classList.remove("cursor-grabbing");
-          if (dragState.moved) {
-            scheduleSave();
-          }
+          if (dragState.moved) scheduleSave();
         } else if (dragState.mode === "draw") {
           state.strokes.push(dragState.stroke);
           renderStrokes();
@@ -4328,16 +5125,14 @@
             }
             pushHistory();
             state = validation.state;
-            if (validation.view) {
-              view = validation.view;
-            }
+            if (validation.view) view = validation.view;
             boardTitleInput.value = state.title || "Whiteboard 1";
             applyTransform();
             updateBackgroundPattern();
             renderObjects();
             renderStrokes();
             scheduleSave();
-            showToast("Papan putih berjaya diimport dan disahkan!");
+            showToast("Papan putih berjaya diimport!");
           } catch (err) {
             showToast("Ralat fail JSON: " + (err.message || "format tidak sah."));
           }
@@ -4347,20 +5142,95 @@
       });
 
       document.getElementById("btn-export-png").addEventListener("click", () => {
+        const stageDim = getStageSize();
         const exportCanvas = document.createElement("canvas");
-        exportCanvas.width = window.innerWidth;
-        exportCanvas.height = window.innerHeight;
+        exportCanvas.width = stageDim.width;
+        exportCanvas.height = stageDim.height;
         const ctx = exportCanvas.getContext("2d");
 
+        // 1. Latar belakang kanvas
         ctx.fillStyle = "#f8fafc";
         ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        // 2. Lukis objek papan putih (Bingkai, Nota Pelekit, Kotak Teks, Bentuk, Gambar & Kad Dokumen)
+        const sortedObjs = [...state.objects].sort((a, b) => (a.zIndex || 1) - (b.zIndex || 1));
+        sortedObjs.forEach((obj) => {
+          const sx = obj.x * view.scale + view.x;
+          const sy = obj.y * view.scale + view.y;
+          const sw = obj.width * view.scale;
+          const sh = obj.height * view.scale;
+
+          ctx.save();
+          if (obj.type === "frame") {
+            ctx.fillStyle = "rgba(255,255,255,0.95)";
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.fillRect(sx, sy, sw, sh);
+            ctx.strokeRect(sx, sy, sw, sh);
+            ctx.fillStyle = "#eff6ff";
+            ctx.fillRect(sx, sy, sw, Math.min(34 * view.scale, sh));
+            ctx.fillStyle = "#0f172a";
+            ctx.font = `bold ${Math.max(11, Math.round(13 * view.scale))}px Segoe UI, sans-serif`;
+            ctx.fillText(obj.text || "Bingkai", sx + 12 * view.scale, sy + 22 * view.scale);
+            if (obj.bodyText) {
+              ctx.font = `${Math.max(11, Math.round(15 * view.scale))}px Segoe UI, sans-serif`;
+              String(obj.bodyText).split("\n").slice(0, 14).forEach((line, idx) => {
+                ctx.fillText(line, sx + 14 * view.scale, sy + (56 + idx * 22) * view.scale);
+              });
+            }
+          } else if (obj.type === "sticky" || obj.type === "shape" || obj.type === "poll") {
+            ctx.fillStyle = obj.color || "#fef08a";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(sx, sy, sw, sh);
+            ctx.strokeRect(sx, sy, sw, sh);
+            ctx.fillStyle = obj.textColor || "#0f172a";
+            ctx.font = `600 ${Math.max(11, Math.round(15 * view.scale))}px Segoe UI, sans-serif`;
+            const label = obj.type === "poll" ? (obj.question || "Undian") : (obj.text || "");
+            String(label).split("\n").slice(0, 10).forEach((line, idx) => {
+              ctx.fillText(line, sx + 12 * view.scale, sy + (28 + idx * 20) * view.scale);
+            });
+          } else if (obj.type === "text") {
+            ctx.fillStyle = obj.textColor || "#0f172a";
+            ctx.font = `${obj.fontWeight || "600"} ${Math.max(12, Math.round(18 * view.scale))}px Segoe UI, sans-serif`;
+            String(obj.text || "").split("\n").slice(0, 10).forEach((line, idx) => {
+              ctx.fillText(line, sx + 8 * view.scale, sy + (24 + idx * 22) * view.scale);
+            });
+          } else if (obj.type === "embed") {
+            ctx.fillStyle = "#f1f5f9";
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(sx, sy, sw, sh);
+            ctx.strokeRect(sx, sy, sw, sh);
+            ctx.fillStyle = "#0f6cbd";
+            ctx.font = `bold ${Math.max(11, Math.round(13 * view.scale))}px Segoe UI, sans-serif`;
+            ctx.fillText(`📄 ${obj.title || "Dokumen / Media"}`, sx + 12 * view.scale, sy + 24 * view.scale);
+            if (obj.docBookmarkNote) {
+              ctx.fillStyle = "#92400e";
+              ctx.fillText(`🔖 ${obj.docBookmarkNote}`, sx + 12 * view.scale, sy + 46 * view.scale);
+            }
+          } else if (obj.type === "stamp") {
+            ctx.font = `${Math.max(24, Math.round(44 * view.scale))}px Segoe UI Emoji, sans-serif`;
+            ctx.fillText(obj.emoji || "⭐", sx + 4, sy + sh * 0.78);
+          } else if (obj.type === "image") {
+            const domImg = objectsLayer.querySelector(`.wb-object[data-id="${obj.id}"] img`);
+            if (domImg && domImg.complete && domImg.naturalWidth > 0) {
+              try {
+                ctx.drawImage(domImg, sx, sy, sw, sh);
+              } catch (_) {}
+            }
+          }
+          ctx.restore();
+        });
+
+        // 3. Tindihkan lapisan tulisan dakwat bebas di atas objek
         ctx.drawImage(inkCanvas, 0, 0, exportCanvas.width, exportCanvas.height);
 
         const a = document.createElement("a");
         a.href = exportCanvas.toDataURL("image/png");
-        a.download = `${state.title.toLowerCase().replace(/\s+/g, "-")}.png`;
+        a.download = `${state.title.toLowerCase().replace(/\s+/g, "-")}-snapshot.png`;
         a.click();
-        showToast("Imej PNG berjaya disimpan");
+        showToast("Snapshot lengkap papan putih (objek + dakwat) disimpan ke PNG!");
       });
 
       document.getElementById("btn-clear-all").addEventListener("click", () => {
@@ -4373,6 +5243,15 @@
         renderObjects();
         renderStrokes();
         showToast("Semua kandungan dikosongkan (Tekan Undo untuk pulihkan)");
+      });
+
+      document.getElementById("btn-logout-user").addEventListener("click", () => {
+        closeAllTopMenus();
+        clearUserSession();
+        authPasswordInput.value = "";
+        switchAuthMode("login");
+        authOverlay.classList.remove("hidden");
+        showToast("Anda telah log keluar.");
       });
 
       document.getElementById("btn-zoom-in").addEventListener("click", () => {
@@ -4391,7 +5270,7 @@
       document.getElementById("btn-fit-screen").addEventListener("click", fitToScreen);
 
       /* ========================================================================
-         16. PEMASA, EMBED/DOKUMEN, STEMPEL, REAKSI, PAPAN MURID, UNDIAN & BENTANG
+         16. PEMASA, EMBED/DOKUMEN, TAMPAL PAPAN KLIP & PINTASAN KEKUNCI
          ======================================================================== */
       function formatSeconds(sec) {
         const m = Math.floor(sec / 60).toString().padStart(2, "0");
@@ -4478,7 +5357,6 @@
         updateTimerUi();
       });
 
-      // Normalisasi URL Embed
       function normalizeEmbedUrl(rawInput) {
         const trimmed = (rawInput || "").trim();
         if (!trimmed) return "";
@@ -4521,8 +5399,10 @@
         embedUrlInput.value = "";
         if (docFileInput) docFileInput.value = "";
         if (docSelectedLabel) {
-          docSelectedLabel.textContent = "Tiada fail dokumen dipilih lagi (PDF, Word, Excel terus boleh ditayangkan).";
+          docSelectedLabel.textContent = "Tiada fail dokumen dipilih lagi (PDF besar 30 MB+ terus disimpan ke Drive & Sheet).";
         }
+        if (docUploadProgressWrap) docUploadProgressWrap.style.display = "none";
+        if (docUploadProgressBar) docUploadProgressBar.style.width = "0%";
         embedModal.classList.add("open");
       }
 
@@ -4559,36 +5439,93 @@
         docFileInput.addEventListener("change", () => {
           const file = docFileInput.files && docFileInput.files[0];
           if (docSelectedLabel) {
+            const sizeMb = file ? (file.size / (1024 * 1024)).toFixed(2) : "0";
             docSelectedLabel.textContent = file
-              ? `Fail dipilih: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`
-              : "Tiada fail dokumen dipilih lagi (PDF, Word, Excel terus boleh ditayangkan).";
+              ? `Fail dipilih: ${file.name} (${sizeMb} MB)`
+              : "Tiada fail dokumen dipilih lagi (PDF besar 30 MB+ terus disimpan ke Drive & Sheet).";
           }
         });
       }
 
-      let externalLibsLoading = null;
+      let officeLibsLoadingPromise = null;
       function ensureOfficePreviewLibraries() {
         if (window.mammoth && window.XLSX) return Promise.resolve();
-        if (externalLibsLoading) return externalLibsLoading;
-        externalLibsLoading = Promise.all([
-          new Promise((resolve) => {
-            if (window.mammoth) return resolve();
-            const s = document.createElement("script");
-            s.src = "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";
-            s.onload = resolve;
-            s.onerror = resolve;
-            document.head.appendChild(s);
-          }),
-          new Promise((resolve) => {
-            if (window.XLSX) return resolve();
-            const s = document.createElement("script");
-            s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
-            s.onload = resolve;
-            s.onerror = resolve;
-            document.head.appendChild(s);
-          })
-        ]);
-        return externalLibsLoading;
+        if (officeLibsLoadingPromise) return officeLibsLoadingPromise;
+        officeLibsLoadingPromise = new Promise((resolve) => {
+          let loadedCount = 0;
+          const onStep = () => {
+            loadedCount += 1;
+            if (loadedCount >= 2) resolve();
+          };
+          const s1 = document.createElement("script");
+          s1.src = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";
+          s1.onload = onStep;
+          s1.onerror = onStep;
+          document.head.appendChild(s1);
+
+          const s2 = document.createElement("script");
+          s2.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+          s2.onload = onStep;
+          s2.onerror = onStep;
+          document.head.appendChild(s2);
+        });
+        return officeLibsLoadingPromise;
+      }
+
+      function arrayBufferToBase64Chunk(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const len = bytes.byteLength;
+        let binary = "";
+        const sliceStep = 0x8000;
+        for (let i = 0; i < len; i += sliceStep) {
+          const sub = bytes.subarray(i, Math.min(i + sliceStep, len));
+          binary += String.fromCharCode.apply(null, sub);
+        }
+        return btoa(binary);
+      }
+
+      async function uploadLargeFileInChunksToDrive(file, gasUrl, onProgress) {
+        const CHUNK_BYTES = 1.5 * 1024 * 1024;
+        const totalChunks = Math.max(1, Math.ceil(file.size / CHUNK_BYTES));
+        const uploadId = `up_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+
+        for (let idx = 0; idx < totalChunks; idx++) {
+          const start = idx * CHUNK_BYTES;
+          const end = Math.min(file.size, start + CHUNK_BYTES);
+          const sliceBlob = file.slice(start, end);
+          const arrayBuf = await sliceBlob.arrayBuffer();
+          const base64Chunk = arrayBufferToBase64Chunk(arrayBuf);
+
+          if (typeof onProgress === "function") {
+            const pct = Math.min(95, Math.round(((idx + 0.5) / totalChunks) * 95));
+            onProgress(pct, `Memuat naik bahagian ${idx + 1} / ${totalChunks} (${pct}%)...`);
+          }
+
+          const res = await fetch(gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "uploadMediaChunk",
+              uploadId,
+              chunkIndex: idx,
+              totalChunks,
+              fileName: file.name || "dokumen.pdf",
+              mimeType: file.type || "application/pdf",
+              base64Chunk
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") {
+            throw new Error(data.message || `Gagal pada bahagian ${idx + 1}`);
+          }
+          if (idx === totalChunks - 1 && data.previewUrl) {
+            if (typeof onProgress === "function") {
+              onProgress(100, "Selesai dimuat naik ke Google Drive & dipaut ke Sheet!");
+            }
+            return data;
+          }
+        }
+        throw new Error("Pautan pratonton Drive tidak diterima.");
       }
 
       function processDocumentFileForCanvas(file, onComplete) {
@@ -4596,56 +5533,37 @@
         const lowerName = fileName.toLowerCase();
 
         if (lowerName.endsWith(".pdf")) {
-          // Cipta URL Blob serta-merta supaya fail PDF besar (11 MB+) terus boleh ditayangkan tanpa sekatan
           const localBlobUrl = URL.createObjectURL(file);
           const url = getActiveGasUrl();
+          const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
 
-          if (url && file.size <= 18 * 1024 * 1024) {
-            const reader = new FileReader();
-            reader.onload = async (evt) => {
-              const dataUrl = String(evt.target.result || "");
-              if (dataUrl.startsWith("data:")) {
-                try {
-                  showToast(`Memuat naik PDF "${fileName}" (${(file.size / (1024 * 1024)).toFixed(1)} MB) ke Google Drive...`);
-                  const base64Part = dataUrl.split(",")[1] || "";
-                  const res = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                      action: "uploadMediaFile",
-                      fileName,
-                      mimeType: "application/pdf",
-                      base64Data: base64Part
-                    })
-                  });
-                  const uploadRes = await res.json();
-                  if (uploadRes.status === "success" && uploadRes.previewUrl) {
-                    onComplete({
-                      kind: "pdf",
-                      title: fileName,
-                      embedUrl: uploadRes.previewUrl,
-                      docHtml: null
-                    });
-                    return;
-                  }
-                } catch (_) {}
-              }
-              onComplete({
-                kind: "pdf",
-                title: fileName,
-                embedUrl: localBlobUrl,
-                docHtml: null
+          if (url && file.size <= 50 * 1024 * 1024) {
+            if (docUploadProgressWrap) docUploadProgressWrap.style.display = "flex";
+            showToast(`Memuat naik PDF "${fileName}" (${sizeMb} MB) ke Google Drive...`);
+
+            uploadLargeFileInChunksToDrive(file, url, (pct, msg) => {
+              if (docUploadProgressBar) docUploadProgressBar.style.width = `${pct}%`;
+              if (docUploadProgressText) docUploadProgressText.textContent = msg;
+            })
+              .then((uploadRes) => {
+                if (docUploadProgressWrap) docUploadProgressWrap.style.display = "none";
+                onComplete({
+                  kind: "pdf",
+                  title: fileName,
+                  embedUrl: uploadRes.previewUrl,
+                  docHtml: null
+                });
+              })
+              .catch((err) => {
+                if (docUploadProgressWrap) docUploadProgressWrap.style.display = "none";
+                showToast("Amaran muat naik Drive (" + err.message + ") — dipaparkan secara tempatan dahulu.");
+                onComplete({
+                  kind: "pdf",
+                  title: fileName,
+                  embedUrl: localBlobUrl,
+                  docHtml: null
+                });
               });
-            };
-            reader.onerror = () => {
-              onComplete({
-                kind: "pdf",
-                title: fileName,
-                embedUrl: localBlobUrl,
-                docHtml: null
-              });
-            };
-            reader.readAsDataURL(file);
           } else {
             onComplete({
               kind: "pdf",
@@ -4780,17 +5698,18 @@
               selectObject(docObj.id);
             }
             embedModal.classList.remove("open");
-            showToast(`"${docMeta.title}" berjaya ditayangkan di papan!`);
+            saveBoardToGoogleSheet(true);
+            showToast(`"${docMeta.title}" berjaya ditayangkan & disimpan ke Google Sheet!`);
           });
         } else {
           pushHistory();
           insertEmbedCard(0);
           embedModal.classList.remove("open");
+          saveBoardToGoogleSheet(true);
           showToast("Kandungan embed berjaya ditayangkan di papan!");
         }
       });
 
-      // Tampal Gambar atau Teks dari Luar (Desktop Ctrl+V serta Telefon & Tablet)
       function placePastedImageDataUrl(rawDataUrl, customWorldPt = null) {
         compressPastedImageDataUrl(rawDataUrl, (compressedDataUrl, w, h) => {
           pushHistory();
@@ -4915,7 +5834,6 @@
           } catch (_) {}
         }
 
-        // Sandaran pada telefon/tablet jika kebenaran Clipboard API disekat: buka ruang tampal terus
         pushHistory();
         const stageDim = getStageSize();
         const targetWorld = customWorldPt || {
@@ -4970,9 +5888,7 @@
 
       window.addEventListener("keydown", (e) => {
         if (editingObjectId) {
-          if (e.key === "Escape") {
-            closeInlineEditor();
-          }
+          if (e.key === "Escape") closeInlineEditor();
           return;
         }
 
@@ -5032,6 +5948,11 @@
           c: "connector"
         };
         const k = e.key.toLowerCase();
+        if (e.altKey && k === "f") {
+          e.preventDefault();
+          toggleFocusMode();
+          return;
+        }
         if (k === "l") {
           toggleVirtualRuler();
         } else if (keyMap[k]) {
@@ -5041,13 +5962,11 @@
 
       window.addEventListener("resize", () => {
         resizeInkCanvas();
-        if (rulerState.open) {
-          updateRulerTransform();
-        }
+        if (rulerState.open) updateRulerTransform();
       });
 
       /* ========================================================================
-         17. KAWALAN BINGKAI SLAID, HEADER KELAS, MENU KATEGORI & PAPAN MURID
+         17. KAWALAN BINGKAI SLAID, HEADER KELAS, MENU KATEGORI & UNDIAN
          ======================================================================== */
       function getOrderedFrames() {
         return state.objects
@@ -5137,9 +6056,7 @@
 
       function enterPresentationMode() {
         const frames = getOrderedFrames();
-        if (!frames.length) {
-          addNewSlideFrame(110, 90);
-        }
+        if (!frames.length) addNewSlideFrame(110, 90);
         presentationState.active = true;
         document.body.classList.add("presentation-mode");
         focusOnFrame(presentationState.frameIndex);
@@ -5193,10 +6110,9 @@
         });
 
         renderObjects();
-        showToast(isRtl ? "Header Kelas (Arab/Jawi) dimasukkan — klik dua kali untuk sunting." : "Header Kelas dimasukkan — klik dua kali untuk sunting.");
+        showToast(isRtl ? "Header Kelas (Arab/Jawi) dimasukkan." : "Header Kelas dimasukkan.");
       }
 
-      // Kawalan Pembaris Maya
       let rulerDrag = null;
       virtualRuler.addEventListener("pointerdown", (e) => {
         if (e.target.closest("button")) return;
@@ -5243,7 +6159,6 @@
       });
       document.getElementById("ruler-close-btn").addEventListener("click", () => toggleVirtualRuler(false));
 
-      // Menu Dropdown Bar Atas & Dok Kategori Sisi Kiri
       function closeAllTopMenus() {
         document.querySelectorAll(".top-cat-menu.open").forEach((m) => m.classList.remove("open"));
       }
@@ -5420,7 +6335,6 @@
         imageFileInput.value = "";
       });
 
-      // Tindakan Bar Konteks Objek
       contextToolbar.addEventListener("click", (e) => {
         const obj = state.objects.find((o) => o.id === selectedObjectId);
         if (!obj) return;
@@ -5469,10 +6383,16 @@
           pushHistory();
           obj.zIndex = getNextZIndex();
           renderObjects();
+        } else if (action === "back") {
+          pushHistory();
+          const minZ = state.objects.reduce((min, o) => Math.min(min, o.zIndex || 1), 1);
+          obj.zIndex = obj.type === "frame" ? 0 : Math.max(1, minZ - 1);
+          renderObjects();
         } else if (action === "lock") {
           pushHistory();
           obj.locked = !obj.locked;
           renderObjects();
+          showToast(obj.locked ? "Objek dikunci (tidak boleh digeser/ubah saiz)" : "Kunci objek dibuka");
         } else if (action === "delete") {
           pushHistory();
           state.objects = state.objects.filter((o) => o.id !== obj.id);
@@ -5496,7 +6416,6 @@
         }
       });
 
-      // Butang Menu Pengajaran, Bentang, Galeri Papan, Papan Murid & Undian
       document.getElementById("btn-class-header").addEventListener("click", () => {
         closeAllTopMenus();
         insertClassHeader(false);
@@ -5560,9 +6479,10 @@
       document.getElementById("btn-cloud-refresh").addEventListener("click", async () => {
         saveCloudConfig();
         const url = getActiveGasUrl();
-        if (!url) return;
+        if (!url || !currentUser) return;
         try {
-          const res = await fetch(`${url}?action=list`);
+          const qs = `action=list&username=${encodeURIComponent(currentUser.username)}&phone=${encodeURIComponent(currentUser.phone)}`;
+          const res = await fetch(`${url}?${qs}`);
           const data = await res.json();
           if (data.status === "success" && Array.isArray(data.boards)) {
             cloudBoardsList.innerHTML = data.boards
@@ -5615,49 +6535,6 @@
         document.getElementById("btn-export-json").click();
       });
 
-      // Papan Murid & Undian Pantas
-      function renderStudentBoardsModal() {
-        if (!studentGrid) return;
-        studentCountBadge.textContent = String(state.studentBoards.length);
-        studentGrid.innerHTML = "";
-        const statusLabels = { ready: "Selesai", progress: "Sedang Buat", help: "Perlu Bantuan" };
-        const nextStatus = { ready: "progress", progress: "help", help: "ready" };
-
-        state.studentBoards.forEach((st) => {
-          const card = document.createElement("div");
-          card.className = "student-card";
-          card.innerHTML = `
-            <div class="student-card-header">
-              <strong>${escapeHtml(st.name)}</strong>
-              <span class="status-badge ${st.statusKey}">${statusLabels[st.statusKey] || "Sedang Buat"}</span>
-            </div>
-            <div style="font-size:12px;color:#475569;">${(st.notes || []).map((n) => `• ${escapeHtml(n)}`).join("<br>") || "Tiada catatan lagi."}</div>
-          `;
-          card.querySelector(".status-badge").addEventListener("click", () => {
-            st.statusKey = nextStatus[st.statusKey] || "ready";
-            renderStudentBoardsModal();
-            scheduleSave();
-          });
-          studentGrid.appendChild(card);
-        });
-      }
-
-      document.getElementById("btn-student-boards").addEventListener("click", () => {
-        closeAllTopMenus();
-        renderStudentBoardsModal();
-        studentModal.classList.add("open");
-      });
-      document.getElementById("btn-close-student").addEventListener("click", () => studentModal.classList.remove("open"));
-      document.getElementById("btn-add-student").addEventListener("click", () => {
-        const inp = document.getElementById("new-student-name");
-        const name = (inp.value || "").trim();
-        if (!name) return;
-        state.studentBoards.push({ id: generateId("st"), name, statusKey: "progress", notes: [] });
-        inp.value = "";
-        renderStudentBoardsModal();
-        scheduleSave();
-      });
-
       document.getElementById("btn-open-poll").addEventListener("click", () => {
         closeAllTopMenus();
         pollModal.classList.add("open");
@@ -5699,7 +6576,7 @@
       });
 
       /* ========================================================================
-         19. KONFIGURASI PWA (MANIFEST & SERVICE WORKER) + PEMULAAN APLIKASI
+         18. KONFIGURASI PWA & PEMULAAN APLIKASI (AUTO-SESI GURU)
          ======================================================================== */
       let deferredInstallPrompt = null;
 
@@ -5737,18 +6614,11 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'kalam-murabbi-v1';
-            self.addEventListener('install', (e) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(clients.claim());
-            });
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
             self.addEventListener('fetch', (e) => {
               if (e.request.method !== 'GET') return;
-              e.respondWith(
-                fetch(e.request).catch(() => caches.match(e.request))
-              );
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
             });
           `;
           try {
@@ -5777,18 +6647,60 @@
         }
       }
 
+      function setupDefaultWelcomeBoard() {
+        const teacherName = currentUser ? currentUser.username : "Guru";
+        state.title = "Whiteboard 1";
+        state.bgPattern = "dots";
+        state.strokes = [];
+        state.connectors = [];
+        state.objects = [
+          {
+            id: generateId("frame"),
+            type: "frame",
+            x: 110,
+            y: 90,
+            width: 680,
+            height: 430,
+            text: "Bingkai 1",
+            bodyText: `Assalamualaikum & Selamat Datang, ${teacherName}!\n• Tekan butang 🎙️ Verbal BM di atas untuk menaip menggunakan suara Bahasa Melayu.\n• Klik dua kali di dalam bingkai ini untuk menulis isi pengajaran.`,
+            zIndex: 0,
+            locked: false
+          }
+        ];
+        boardTitleInput.value = state.title;
+        renderObjects();
+        renderStrokes();
+        setSyncUiState("ready", "Live: Sedia ▾");
+      }
+
       async function init() {
         initPwaCapabilities();
-        loadCurrentBoardMeta();
         loadCloudConfig();
-        loadFromStorage();
+        await loadUserSession();
+        loadCurrentBoardMeta();
+        renderTemplatesModal();
+        updateBackgroundPattern();
+        resizeInkCanvas();
+        updateHistoryButtons();
+        updateTimerUi();
 
-        let loadedFromCloud = false;
+        if (!currentUser) {
+          switchAuthMode("login");
+          authOverlay.classList.remove("hidden");
+          return;
+        }
+
+        authOverlay.classList.add("hidden");
+        updateUserHeaderUi();
+
         const gasUrl = getActiveGasUrl();
+        let loaded = false;
+
         if (gasUrl && currentBoardMeta.boardId) {
           try {
-            setSyncUiState("syncing", "Memuat Live...");
-            const res = await fetch(`${gasUrl}?action=load&boardId=${encodeURIComponent(currentBoardMeta.boardId)}`);
+            setSyncUiState("syncing", "Memuat Papan...");
+            const qs = `action=load&boardId=${encodeURIComponent(currentBoardMeta.boardId)}&username=${encodeURIComponent(currentUser.username)}&phone=${encodeURIComponent(currentUser.phone)}`;
+            const res = await fetch(`${gasUrl}?${qs}`);
             const data = await res.json();
             if (data.status === "success" && data.board && data.board.payload) {
               const payload = data.board.payload;
@@ -5798,8 +6710,7 @@
                   bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
                   objects: (payload.state && payload.state.objects) || [],
                   strokes: (payload.state && payload.state.strokes) || [],
-                  connectors: (payload.state && payload.state.connectors) || [],
-                  studentBoards: Array.isArray(data.studentBoards) && data.studentBoards.length > 0 ? data.studentBoards : state.studentBoards
+                  connectors: (payload.state && payload.state.connectors) || []
                 },
                 payload.view
               );
@@ -5807,50 +6718,42 @@
                 state = check.state;
                 if (check.view) Object.assign(view, check.view);
                 boardTitleInput.value = state.title;
-                loadedFromCloud = true;
+                loaded = true;
                 setSyncUiState("synced", "Live: Sheet ✓");
               }
             }
           } catch (_) {}
         }
 
-        if (!loadedFromCloud) {
-          state.objects = [
-            {
-              id: generateId("frame"),
-              type: "frame",
-              x: 110,
-              y: 90,
-              width: 680,
-              height: 430,
-              text: "Bingkai 1",
-              bodyText: "Selamat datang ke Kalam Murabbi!\n• Semua suntingan & fail PDF disegerakkan secara live terus ke Google Sheet.\n• Klik dua kali di dalam bingkai ini untuk menulis isi slaid.",
-              zIndex: 0,
-              locked: false
-            },
-            {
-              id: generateId("sticky"),
-              type: "sticky",
-              x: 490,
-              y: 230,
-              width: 230,
-              height: 185,
-              color: "#fef08a",
-              text: "Mod Live Google Sheet Aktif:\nTidak lagi menggunakan localStorage pelayar.",
-              zIndex: 2,
-              locked: false
+        if (!loaded && gasUrl) {
+          try {
+            const listQs = `action=list&username=${encodeURIComponent(currentUser.username)}&phone=${encodeURIComponent(currentUser.phone)}`;
+            const listRes = await fetch(`${gasUrl}?${listQs}`);
+            const listData = await listRes.json();
+            if (listData.status === "success" && Array.isArray(listData.boards) && listData.boards.length > 0) {
+              cachedBoardsList = listData.boards;
+              await switchToWhiteboard(listData.boards[0].boardId, true);
+              loaded = true;
             }
-          ];
-          setSyncUiState("ready", "Live: Sedia ▾");
+          } catch (_) {}
         }
 
-        renderTemplatesModal();
-        renderObjects();
-        updateBackgroundPattern();
-        resizeInkCanvas();
-        updateHistoryButtons();
-        updateTimerUi();
-        updateStorageMetrics(false);
+        if (!loaded) {
+          currentBoardMeta = {
+            boardId: `board_${Date.now().toString(36)}`,
+            username: currentUser.username,
+            updatedAt: new Date().toLocaleString("ms-MY")
+          };
+          saveCurrentBoardMeta();
+          setupDefaultWelcomeBoard();
+          saveBoardToGoogleSheet(true);
+        } else {
+          applyTransform();
+          updateBackgroundPattern();
+          renderObjects();
+          renderStrokes();
+          updateStorageMetrics();
+        }
       }
 
       init();
