@@ -248,7 +248,7 @@
     }
 
     /* ==========================================================================
-       3. KANVAS INFINITE & CORAK LATAR BELAKANG
+       3. KANVAS INFINITE, TEMA GELAP/CERAH & CORAK LATAR BELAKANG
        ========================================================================== */
     #viewport {
       position: absolute;
@@ -256,7 +256,37 @@
       overflow: hidden;
       cursor: default;
       background-color: var(--bg-canvas);
+      transition: background-color 0.2s ease;
       touch-action: none;
+    }
+
+    body.dark-canvas #viewport,
+    body.dark-canvas #app-stage {
+      background-color: #0b1120;
+    }
+
+    body.dark-canvas .wb-text-content {
+      color: #f8fafc;
+    }
+
+    body.dark-canvas .wb-text.class-header-field {
+      border-bottom-color: #38bdf8;
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    body.dark-canvas .wb-frame {
+      background: rgba(15, 23, 42, 0.92);
+      border-color: #334155;
+    }
+
+    body.dark-canvas .wb-frame-header {
+      background: #1e293b;
+      border-bottom-color: #334155;
+    }
+
+    body.dark-canvas .wb-frame-label,
+    body.dark-canvas .wb-frame-body {
+      color: #f1f5f9;
     }
 
     #viewport.cursor-grab { cursor: grab; }
@@ -1904,6 +1934,7 @@
             <button class="top-menu-item" id="btn-boards-gallery">🗂️ Semua Papan Putih Saya</button>
             <button class="top-menu-item" id="btn-templates">📋 Galeri Templat</button>
             <button class="top-menu-item" id="btn-bg-toggle">🎨 Latar: Titik</button>
+            <button class="top-menu-item" id="btn-theme-toggle-menu">🌙 Tema Kanvas: Cerah</button>
             <div class="top-menu-divider"></div>
             <button class="top-menu-item" id="btn-quick-paste-menu">📋 Tampal Gambar / Teks dari Luar</button>
             <button class="top-menu-item" id="btn-import-json">📥 Import Fail JSON</button>
@@ -1943,6 +1974,7 @@
 
         <button class="icon-btn" id="btn-undo" title="Buat Asal (Ctrl+Z)" disabled>↩</button>
         <button class="icon-btn" id="btn-redo" title="Buat Semula (Ctrl+Y)" disabled>↪</button>
+        <button class="icon-btn" id="btn-canvas-theme" title="Tukar Tema Kanvas: Cerah / Gelap">🌙 Gelap</button>
         <button class="icon-btn" id="btn-focus-mode" title="Mod Fokus Pengajaran: Luaskan Ruang Kanvas (Alt+F)">👁️ Fokus</button>
         <button class="icon-btn" id="btn-toggle-orientation" title="Tukar Paparan Telefon: Melintang / Potret">🔄 Melintang</button>
         <button class="icon-btn" id="btn-fullscreen-toggle" title="Pilihan Skrin Penuh Laptop & Telefon">⛶ Skrin Penuh</button>
@@ -2091,7 +2123,7 @@
     <div class="modal-backdrop" id="templates-modal">
       <div class="modal-card">
         <div class="modal-header">
-          <h3>Pilih Templat Pengajaran & Pembentangan</h3>
+          <h3>Pilih Templat Pengajaran, Strategi &amp; Pembentangan</h3>
           <button class="icon-btn" id="btn-close-templates">✕</button>
         </div>
         <div class="templates-grid" id="templates-grid"></div>
@@ -2353,6 +2385,7 @@
       let state = {
         title: "Whiteboard 1",
         bgPattern: "dots",
+        canvasTheme: "light", // "light" | "dark"
         objects: [],
         strokes: [],
         connectors: []
@@ -2452,6 +2485,7 @@
         const safeState = {
           title: typeof rawState.title === "string" && rawState.title.trim() ? rawState.title.trim() : "Whiteboard 1",
           bgPattern: BG_PATTERNS.includes(rawState.bgPattern) ? rawState.bgPattern : "dots",
+          canvasTheme: rawState.canvasTheme === "dark" ? "dark" : "light",
           objects: safeObjects,
           strokes: safeStrokes,
           connectors: safeConnectors
@@ -2567,6 +2601,8 @@
       const btnUndo = document.getElementById("btn-undo");
       const btnRedo = document.getElementById("btn-redo");
       const btnBgToggle = document.getElementById("btn-bg-toggle");
+      const btnCanvasTheme = document.getElementById("btn-canvas-theme");
+      const btnThemeToggleMenu = document.getElementById("btn-theme-toggle-menu");
       const imageFileInput = document.getElementById("image-file-input");
       const jsonFileInput = document.getElementById("json-file-input");
       const templatesModal = document.getElementById("templates-modal");
@@ -3050,7 +3086,6 @@
         const url = getActiveGasUrl();
         if (!url || !currentUser) return;
         if (isSyncingToSheet) {
-          // Pastikan perubahan terbaharu kekal dalam barisan gilir untuk dihantar selepas sesi semasa tamat
           pendingSyncQueue = {
             boardId: currentBoardMeta.boardId || `board_${Date.now().toString(36)}`,
             username: currentUser.username,
@@ -3107,7 +3142,6 @@
             throw new Error(data.message || "Gagal menyimpan.");
           }
         } catch (err) {
-          // Masukkan semula ke barisan gilir & cuba semula secara automatik (exponential backoff)
           if (!pendingSyncQueue) pendingSyncQueue = job;
           syncRetryCount = Math.min(syncRetryCount + 1, 5);
           const backoffMs = Math.min(30000, 2000 * Math.pow(2, syncRetryCount - 1));
@@ -3197,7 +3231,6 @@
             data = null;
           }
 
-          // Jika pelayar peranti lain menukar POST redirect atau memulangkan "Tindakan tidak dikenali", cuba laluan GET terus
           if (!data || (data.status === "error" && String(data.message || "").includes("Tindakan tidak dikenali"))) {
             const qsParams = new URLSearchParams(payload);
             const fallbackRes = await fetch(`${url}?${qsParams.toString()}`, {
@@ -3321,6 +3354,7 @@
         state = {
           title: newTitle,
           bgPattern: "dots",
+          canvasTheme: state.canvasTheme || "light",
           objects: [
             {
               id: generateId("frame"),
@@ -3374,6 +3408,7 @@
           const rawCandidate = {
             title: data.board.title || (payload.state && payload.state.title) || "Whiteboard",
             bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
+            canvasTheme: (payload.state && payload.state.canvasTheme) || "light",
             objects: (payload.state && payload.state.objects) || [],
             strokes: (payload.state && payload.state.strokes) || [],
             connectors: (payload.state && payload.state.connectors) || []
@@ -3623,7 +3658,8 @@
           objects: state.objects,
           strokes: state.strokes,
           connectors: state.connectors,
-          bgPattern: state.bgPattern
+          bgPattern: state.bgPattern,
+          canvasTheme: state.canvasTheme
         });
         if (historyStack.length && historyStack[historyStack.length - 1] === snapshot) {
           return;
@@ -3648,7 +3684,8 @@
           objects: state.objects,
           strokes: state.strokes,
           connectors: state.connectors,
-          bgPattern: state.bgPattern
+          bgPattern: state.bgPattern,
+          canvasTheme: state.canvasTheme
         });
         redoStack.push(currentSnapshot);
 
@@ -3657,6 +3694,7 @@
         state.strokes = prev.strokes;
         state.connectors = prev.connectors || [];
         state.bgPattern = prev.bgPattern || "dots";
+        state.canvasTheme = prev.canvasTheme || "light";
 
         selectedObjectId = null;
         closeInlineEditor();
@@ -3673,7 +3711,8 @@
           objects: state.objects,
           strokes: state.strokes,
           connectors: state.connectors,
-          bgPattern: state.bgPattern
+          bgPattern: state.bgPattern,
+          canvasTheme: state.canvasTheme
         });
         historyStack.push(currentSnapshot);
 
@@ -3682,6 +3721,7 @@
         state.strokes = next.strokes;
         state.connectors = next.connectors || [];
         state.bgPattern = next.bgPattern || "dots";
+        state.canvasTheme = next.canvasTheme || "light";
 
         selectedObjectId = null;
         closeInlineEditor();
@@ -3693,7 +3733,7 @@
       }
 
       /* ========================================================================
-         8. TRANSFORMASI KAMERA (PAN & ZOOM) + LATAR BELAKANG
+         8. TRANSFORMASI KAMERA (PAN & ZOOM) + LATAR & TEMA GELAP/CERAH
          ======================================================================== */
       function applyTransform() {
         world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
@@ -3707,17 +3747,61 @@
         updateContextToolbarPosition();
       }
 
+      function applyCanvasTheme(themeName, shouldSave = false) {
+        const isDark = themeName === "dark";
+        state.canvasTheme = isDark ? "dark" : "light";
+        document.body.classList.toggle("dark-canvas", isDark);
+
+        if (btnCanvasTheme) {
+          btnCanvasTheme.textContent = isDark ? "☀️ Cerah" : "🌙 Gelap";
+          btnCanvasTheme.classList.toggle("active-fs", isDark);
+        }
+        if (btnThemeToggleMenu) {
+          btnThemeToggleMenu.textContent = isDark ? "☀️ Tema Kanvas: Gelap" : "🌙 Tema Kanvas: Cerah";
+        }
+
+        if (isDark && toolSettings.penColor === "#0f172a") {
+          toolSettings.penColor = "#f8fafc";
+        } else if (!isDark && toolSettings.penColor === "#f8fafc") {
+          toolSettings.penColor = "#0f172a";
+        }
+
+        updateBackgroundPattern();
+        if (shouldSave) scheduleSave();
+      }
+
+      function toggleCanvasTheme() {
+        pushHistory();
+        const nextTheme = state.canvasTheme === "dark" ? "light" : "dark";
+        applyCanvasTheme(nextTheme, true);
+        showToast(nextTheme === "dark" ? "Mod Gelap Kanvas diaktifkan (kurang silau)" : "Mod Cerah Kanvas diaktifkan");
+      }
+
+      if (btnCanvasTheme) {
+        btnCanvasTheme.addEventListener("click", toggleCanvasTheme);
+      }
+      if (btnThemeToggleMenu) {
+        btnThemeToggleMenu.addEventListener("click", () => {
+          closeAllTopMenus();
+          toggleCanvasTheme();
+        });
+      }
+
       function updateBackgroundPattern() {
         const p = state.bgPattern;
+        const isDark = state.canvasTheme === "dark";
         btnBgToggle.textContent = `🎨 Latar: ${BG_LABELS[p]}`;
         if (p === "dots") {
-          canvasBg.style.backgroundImage = "radial-gradient(#cbd5e1 1.4px, transparent 1.4px)";
+          const dotColor = isDark ? "#334155" : "#cbd5e1";
+          canvasBg.style.backgroundImage = `radial-gradient(${dotColor} 1.4px, transparent 1.4px)`;
         } else if (p === "grid") {
+          const lineColor = isDark ? "#1e293b" : "#e2e8f0";
           canvasBg.style.backgroundImage =
-            "linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)";
+            `linear-gradient(to right, ${lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${lineColor} 1px, transparent 1px)`;
         } else if (p === "ruled") {
+          const ruleColor = isDark ? "#334155" : "#cbd5e1";
           canvasBg.style.backgroundImage =
-            "linear-gradient(to bottom, transparent calc(100% - 1.5px), #cbd5e1 calc(100% - 1.5px))";
+            `linear-gradient(to bottom, transparent calc(100% - 1.5px), ${ruleColor} calc(100% - 1.5px))`;
         } else {
           canvasBg.style.backgroundImage = "none";
         }
@@ -4402,12 +4486,198 @@
       });
 
       /* ========================================================================
-         13. TEMPLAT PENGAJARAN & PEMBENTANGAN
+         13. TEMPLAT PENGAJARAN, PETA MINDA, SWOT, KANBAN & CARTA ALIR
          ======================================================================== */
       const TEMPLATES = [
         {
+          id: "mindmap",
+          title: "🧠 Peta Minda 4 Cabang",
+          desc: "Topik utama di tengah bersama 4 cabang nota pelekit & penyambung automatik.",
+          build: () => {
+            const center = {
+              id: generateId("shape"),
+              type: "shape",
+              shapeType: "circle",
+              x: 420,
+              y: 230,
+              width: 190,
+              height: 190,
+              color: "#fed7aa",
+              text: "TOPIK UTAMA",
+              zIndex: 2
+            };
+            const branches = [
+              { x: 110, y: 90, color: "#bae6fd", text: "Cabang 1: Definisi & Konsep" },
+              { x: 730, y: 90, color: "#bbf7d0", text: "Cabang 2: Dalil / Fakta Utama" },
+              { x: 110, y: 380, color: "#fef08a", text: "Cabang 3: Contoh Aplikasi" },
+              { x: 730, y: 380, color: "#fbcfe8", text: "Cabang 4: Rumusan & Pengajaran" }
+            ];
+            const objs = [center];
+            const conns = [];
+            branches.forEach((b) => {
+              const node = {
+                id: generateId("sticky"),
+                type: "sticky",
+                x: b.x,
+                y: b.y,
+                width: 210,
+                height: 135,
+                color: b.color,
+                text: b.text,
+                zIndex: 2
+              };
+              objs.push(node);
+              conns.push({ id: generateId("conn"), fromId: center.id, toId: node.id });
+            });
+            state.connectors = conns;
+            return objs;
+          }
+        },
+        {
+          id: "swot",
+          title: "📊 Matriks Analisis SWOT",
+          desc: "Empat kuadran berbingkai: Kekuatan, Kelemahan, Peluang & Ancaman.",
+          build: () => {
+            const quadrants = [
+              { title: "S — Kekuatan (Strengths)", x: 90, y: 70, color: "#bbf7d0", note: "• Kelebihan sumber & kepakaran sedia ada..." },
+              { title: "W — Kelemahan (Weaknesses)", x: 460, y: 70, color: "#fed7aa", note: "• Ruang penambahbaikan & kekangan..." },
+              { title: "O — Peluang (Opportunities)", x: 90, y: 350, color: "#bae6fd", note: "• Faktor luaran & sokongan teknologi..." },
+              { title: "T — Ancaman (Threats)", x: 460, y: 350, color: "#fbcfe8", note: "• Cabaran & risiko yang perlu diatasi..." }
+            ];
+            const objs = [];
+            quadrants.forEach((q) => {
+              const fId = generateId("frame");
+              objs.push({
+                id: fId,
+                type: "frame",
+                x: q.x,
+                y: q.y,
+                width: 350,
+                height: 255,
+                text: q.title,
+                bodyText: "",
+                zIndex: 0
+              });
+              objs.push({
+                id: generateId("sticky"),
+                type: "sticky",
+                x: q.x + 20,
+                y: q.y + 58,
+                width: 310,
+                height: 175,
+                color: q.color,
+                text: q.note,
+                parentFrameId: fId,
+                zIndex: 2
+              });
+            });
+            return objs;
+          }
+        },
+        {
+          id: "kanban",
+          title: "📋 Papan Kanban Tugasan",
+          desc: "Tiga lajur aliran kerja (Perlu Dibuat, Sedang Berjalan, Selesai).",
+          build: () => {
+            const lanes = [
+              { title: "Perlu Dibuat (To Do)", x: 80, color: "#fef08a", task: "1. Sediakan bahan slaid & nota kelas" },
+              { title: "Sedang Berjalan (Doing)", x: 390, color: "#bae6fd", task: "2. Sesi penerangan & latihan murid" },
+              { title: "Selesai (Done)", x: 700, color: "#bbf7d0", task: "3. Semakan rumusan & refleksi" }
+            ];
+            const objs = [];
+            lanes.forEach((lane) => {
+              const fId = generateId("frame");
+              objs.push({
+                id: fId,
+                type: "frame",
+                x: lane.x,
+                y: 80,
+                width: 285,
+                height: 450,
+                text: lane.title,
+                bodyText: "",
+                zIndex: 0
+              });
+              objs.push({
+                id: generateId("sticky"),
+                type: "sticky",
+                x: lane.x + 20,
+                y: 142,
+                width: 245,
+                height: 140,
+                color: lane.color,
+                text: lane.task,
+                parentFrameId: fId,
+                zIndex: 2
+              });
+            });
+            return objs;
+          }
+        },
+        {
+          id: "flowchart",
+          title: "🔀 Carta Alir & Proses",
+          desc: "Rangkaian langkah proses & keputusan berserta anak panah penyambung.",
+          build: () => {
+            const s1 = {
+              id: generateId("shape"),
+              type: "shape",
+              shapeType: "circle",
+              x: 90,
+              y: 220,
+              width: 130,
+              height: 110,
+              color: "#bbf7d0",
+              text: "MULA",
+              zIndex: 2
+            };
+            const s2 = {
+              id: generateId("shape"),
+              type: "shape",
+              shapeType: "rect",
+              x: 280,
+              y: 215,
+              width: 175,
+              height: 120,
+              color: "#bae6fd",
+              text: "Langkah 1:\nPenerangan Konsep",
+              zIndex: 2
+            };
+            const s3 = {
+              id: generateId("shape"),
+              type: "shape",
+              shapeType: "diamond",
+              x: 515,
+              y: 205,
+              width: 165,
+              height: 140,
+              color: "#fef08a",
+              text: "Semakan\nKefahaman?",
+              zIndex: 2
+            };
+            const s4 = {
+              id: generateId("shape"),
+              type: "shape",
+              shapeType: "rect",
+              x: 740,
+              y: 215,
+              width: 170,
+              height: 120,
+              color: "#ddd6fe",
+              text: "TAMAT:\nLatihan & Rumusan",
+              zIndex: 2
+            };
+            state.connectors = [
+              { id: generateId("conn"), fromId: s1.id, toId: s2.id },
+              { id: generateId("conn"), fromId: s2.id, toId: s3.id },
+              { id: generateId("conn"), fromId: s3.id, toId: s4.id }
+            ];
+            return [s1, s2, s3, s4];
+          }
+        },
+        {
           id: "brainstorm",
-          title: "Sesi Sumbang Saran",
+          title: "💡 Sesi Sumbang Saran",
           desc: "Tiga lajur idea utama dengan nota pelekit berwarna untuk aktiviti pengajaran.",
           build: () => {
             const cols = [
@@ -4443,66 +4713,8 @@
           }
         },
         {
-          id: "mindmap",
-          title: "Peta Minda Konsep",
-          desc: "Topik pusat di tengah dengan cabang sub-topik dan anak panah penghubung.",
-          build: () => {
-            const center = {
-              id: generateId("shape"),
-              type: "shape",
-              shapeType: "circle",
-              x: 420,
-              y: 240,
-              width: 180,
-              height: 180,
-              color: "#fed7aa",
-              text: "TOPIK UTAMA",
-              zIndex: 2
-            };
-            const branch1 = {
-              id: generateId("sticky"),
-              type: "sticky",
-              x: 120,
-              y: 120,
-              width: 190,
-              height: 130,
-              color: "#bae6fd",
-              text: "Cabang 1: Definisi",
-              zIndex: 2
-            };
-            const branch2 = {
-              id: generateId("sticky"),
-              type: "sticky",
-              x: 720,
-              y: 120,
-              width: 190,
-              height: 130,
-              color: "#bbf7d0",
-              text: "Cabang 2: Contoh",
-              zIndex: 2
-            };
-            const branch3 = {
-              id: generateId("sticky"),
-              type: "sticky",
-              x: 720,
-              y: 380,
-              width: 190,
-              height: 130,
-              color: "#fbcfe8",
-              text: "Cabang 3: Rumusan",
-              zIndex: 2
-            };
-            state.connectors = [
-              { id: generateId("conn"), fromId: center.id, toId: branch1.id },
-              { id: generateId("conn"), fromId: center.id, toId: branch2.id },
-              { id: generateId("conn"), fromId: center.id, toId: branch3.id }
-            ];
-            return [center, branch1, branch2, branch3];
-          }
-        },
-        {
           id: "exit_ticket",
-          title: "Nota Rumusan Pengajaran",
+          title: "📝 Nota Rumusan Pengajaran",
           desc: "Susunan objektif dan rumusan pelajaran di papan putih.",
           build: () => [
             {
@@ -5127,6 +5339,7 @@
             state = validation.state;
             if (validation.view) view = validation.view;
             boardTitleInput.value = state.title || "Whiteboard 1";
+            applyCanvasTheme(state.canvasTheme || "light", false);
             applyTransform();
             updateBackgroundPattern();
             renderObjects();
@@ -5148,8 +5361,9 @@
         exportCanvas.height = stageDim.height;
         const ctx = exportCanvas.getContext("2d");
 
-        // 1. Latar belakang kanvas
-        ctx.fillStyle = "#f8fafc";
+        // 1. Latar belakang kanvas mengikut tema Cerah/Gelap
+        const isDark = state.canvasTheme === "dark";
+        ctx.fillStyle = isDark ? "#0b1120" : "#f8fafc";
         ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
 
         // 2. Lukis objek papan putih (Bingkai, Nota Pelekit, Kotak Teks, Bentuk, Gambar & Kad Dokumen)
@@ -5162,14 +5376,14 @@
 
           ctx.save();
           if (obj.type === "frame") {
-            ctx.fillStyle = "rgba(255,255,255,0.95)";
-            ctx.strokeStyle = "#94a3b8";
+            ctx.fillStyle = isDark ? "rgba(15,23,42,0.95)" : "rgba(255,255,255,0.95)";
+            ctx.strokeStyle = isDark ? "#334155" : "#94a3b8";
             ctx.lineWidth = 2;
             ctx.fillRect(sx, sy, sw, sh);
             ctx.strokeRect(sx, sy, sw, sh);
-            ctx.fillStyle = "#eff6ff";
+            ctx.fillStyle = isDark ? "#1e293b" : "#eff6ff";
             ctx.fillRect(sx, sy, sw, Math.min(34 * view.scale, sh));
-            ctx.fillStyle = "#0f172a";
+            ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
             ctx.font = `bold ${Math.max(11, Math.round(13 * view.scale))}px Segoe UI, sans-serif`;
             ctx.fillText(obj.text || "Bingkai", sx + 12 * view.scale, sy + 22 * view.scale);
             if (obj.bodyText) {
@@ -5191,7 +5405,7 @@
               ctx.fillText(line, sx + 12 * view.scale, sy + (28 + idx * 20) * view.scale);
             });
           } else if (obj.type === "text") {
-            ctx.fillStyle = obj.textColor || "#0f172a";
+            ctx.fillStyle = obj.textColor || (isDark ? "#f8fafc" : "#0f172a");
             ctx.font = `${obj.fontWeight || "600"} ${Math.max(12, Math.round(18 * view.scale))}px Segoe UI, sans-serif`;
             String(obj.text || "").split("\n").slice(0, 10).forEach((line, idx) => {
               ctx.fillText(line, sx + 8 * view.scale, sy + (24 + idx * 22) * view.scale);
@@ -6651,6 +6865,7 @@
         const teacherName = currentUser ? currentUser.username : "Guru";
         state.title = "Whiteboard 1";
         state.bgPattern = "dots";
+        state.canvasTheme = "light";
         state.strokes = [];
         state.connectors = [];
         state.objects = [
@@ -6662,12 +6877,13 @@
             width: 680,
             height: 430,
             text: "Bingkai 1",
-            bodyText: `Assalamualaikum & Selamat Datang, ${teacherName}!\n• Tekan butang 🎙️ Verbal BM di atas untuk menaip menggunakan suara Bahasa Melayu.\n• Klik dua kali di dalam bingkai ini untuk menulis isi pengajaran.`,
+            bodyText: `Assalamualaikum & Selamat Datang, ${teacherName}!\n• Tekan butang 🎙️ Verbal BM di atas untuk menaip menggunakan suara Bahasa Melayu.\n• Buka 📁 Papan > 📋 Galeri Templat untuk Peta Minda, SWOT, Kanban & Carta Alir.`,
             zIndex: 0,
             locked: false
           }
         ];
         boardTitleInput.value = state.title;
+        applyCanvasTheme("light", false);
         renderObjects();
         renderStrokes();
         setSyncUiState("ready", "Live: Sedia ▾");
@@ -6708,6 +6924,7 @@
                 {
                   title: data.board.title || (payload.state && payload.state.title) || "Whiteboard 1",
                   bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
+                  canvasTheme: (payload.state && payload.state.canvasTheme) || "light",
                   objects: (payload.state && payload.state.objects) || [],
                   strokes: (payload.state && payload.state.strokes) || [],
                   connectors: (payload.state && payload.state.connectors) || []
@@ -6748,6 +6965,7 @@
           setupDefaultWelcomeBoard();
           saveBoardToGoogleSheet(true);
         } else {
+          applyCanvasTheme(state.canvasTheme || "light", false);
           applyTransform();
           updateBackgroundPattern();
           renderObjects();
