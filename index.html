@@ -338,32 +338,32 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 3;
+      z-index: 30;
     }
 
     /* ==========================================================================
-       4. BAR NAVIGASI ATAS BERKATEGORI (TIADA SCROLL KIRI-KANAN)
+       4. BAR NAVIGASI ATAS BERKATEGORI (TIADA TERTUTUP DI TELEFON)
        ========================================================================== */
     .top-bar {
       position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 12px;
+      top: 8px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      z-index: 20;
+      gap: 4px;
+      z-index: 40;
       pointer-events: none;
     }
 
     .top-bar-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
       border: 1px solid var(--border-subtle);
@@ -1137,6 +1137,65 @@
       font-size: 14px;
     }
 
+    #frame-deck-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      z-index: 25;
+    }
+
+    #frame-deck-bar.visible {
+      display: flex;
+    }
+
+    body.focus-mode .create-toolbar,
+    body.focus-mode .tool-popover,
+    body.focus-mode #frame-deck-bar {
+      display: none !important;
+    }
+
+    body.presentation-mode .top-bar,
+    body.presentation-mode .create-toolbar,
+    body.presentation-mode .tool-popover,
+    body.presentation-mode .bottom-right-controls,
+    body.presentation-mode #frame-deck-bar {
+      display: none !important;
+    }
+
+    #presentation-bar {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 60;
+      max-width: 96%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    body.presentation-mode #presentation-bar {
+      display: flex;
+    }
+
     .present-mode-pill {
       display: inline-flex;
       background: rgba(15, 23, 42, 0.65);
@@ -1616,85 +1675,89 @@
       filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.16));
     }
 
+    /* Jadual Boleh Diedit (Editable Table) & Garisan (Line) */
+    .wb-table-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wb-table-grid {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .wb-table-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      font-size: 13px;
+      color: #0f172a;
+      word-break: break-word;
+      vertical-align: top;
+      cursor: text;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .wb-table-grid tr:first-child td {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .wb-audio-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .wb-audio-card audio {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    .board-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .reaction-float {
-      position: fixed;
-      bottom: 72px;
+      position: absolute;
+      bottom: 84px;
       font-size: 32px;
       pointer-events: none;
-      z-index: 150;
       animation: floatReaction 1.6s ease-out forwards;
+      z-index: 60;
     }
 
     @keyframes floatReaction {
-      0% { opacity: 0; transform: translateY(12px) scale(0.7); }
-      20% { opacity: 1; transform: translateY(0) scale(1.1); }
-      100% { opacity: 0; transform: translateY(-130px) scale(1); }
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+      100% { transform: translateY(-160px) scale(0.95); opacity: 0; }
     }
 
-    body.presentation-mode .top-bar,
-    body.presentation-mode .create-toolbar,
-    body.presentation-mode .tool-popover,
-    body.presentation-mode #context-toolbar {
-      display: none !important;
-    }
-
-    #presentation-bar {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.38);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      z-index: 120;
-      max-width: 96%;
-    }
-
-    body.presentation-mode #presentation-bar { display: flex; }
-
-    #frame-deck-bar {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-md);
-      padding: 4px 10px;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      z-index: 22;
-      max-width: 72vw;
-    }
-
-    #frame-deck-bar.visible { display: flex; }
-    body.presentation-mode #frame-deck-bar { display: none !important; }
-
-    /* Mod Fokus Pengajaran (Menyembunyikan bar alat sisi/menu sekunder untuk ruang kanvas maksimum) */
-    body.focus-mode .create-toolbar,
-    body.focus-mode .tool-popover,
-    body.focus-mode #frame-deck-bar,
-    body.focus-mode .bottom-right-controls,
-    body.focus-mode .top-bar-group:first-child {
-      display: none !important;
-    }
-    body.focus-mode .top-bar {
-      justify-content: flex-end;
-    }
-
-    /* Bar Kawalan Pantas Dokumen PDF / Media Terbenam */
     .wb-embed-actions {
       display: inline-flex;
       align-items: center;
@@ -1703,7 +1766,7 @@
     .wb-embed-mini-btn {
       border: 1px solid #cbd5e1;
       background: #ffffff;
-      color: #0f172a;
+      color: #334155;
       font-size: 10.5px;
       font-weight: 700;
       padding: 2px 6px;
@@ -1899,14 +1962,14 @@
       <canvas id="ink-canvas"></canvas>
     </div>
 
-    <!-- BANNER LANGSUNG VERBAL (SUARA-KE-TEKS BAHASA MELAYU) -->
+    <!-- BANNER SUARA VERBAL LANGSUNG -->
     <div id="verbal-live-banner" role="status" aria-live="polite">
-      <span>🎙️ Mendengar Bahasa Melayu...</span>
-      <span id="verbal-interim-text" style="color:#38bdf8;font-style:italic;">Sila bercakap sekarang</span>
+      <span>🎙️ Mendengar (BM):</span>
+      <span id="verbal-interim-text" style="color:#38bdf8;font-style:italic;">Sila bercakap dalam Bahasa Melayu...</span>
       <button type="button" id="btn-stop-verbal" style="background:#dc2626;color:#ffffff;border:none;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;">Henti</button>
     </div>
 
-    <!-- BAR NAVIGASI ATAS BERKATEGORI -->
+    <!-- BAR NAVIGASI ATAS BERKATEGORI (SUSUNAN KEMAS & RESPONSIF TELEFON) -->
     <header class="top-bar">
       <div class="top-bar-group">
         <div class="brand-badge" title="Kalam Murabbi — Papan Putih Digital Interaktif">
@@ -1925,18 +1988,19 @@
           value="Whiteboard 1"
           aria-label="Tajuk Papan Putih"
         />
-        <div class="divider-v"></div>
+        <button type="button" class="board-meta-badge" id="btn-board-meta-pill" title="Tetapkan Subjek & Muka Surat Buku Teks">
+          📚 <span id="header-meta-summary">Umum</span>
+        </button>
 
         <!-- Kategori 1: Papan & Fail -->
         <div class="top-cat-anchor">
-          <button class="icon-btn" id="btn-cat-board" title="Kategori Papan, Latar & Fail">📁 Papan ▾</button>
+          <button class="icon-btn" id="btn-cat-board" title="Kategori Papan, Subjek & Fail">📁 Papan ▾</button>
           <div class="top-cat-menu" id="menu-cat-board">
-            <button class="top-menu-item" id="btn-boards-gallery">🗂️ Semua Papan Putih Saya</button>
+            <button class="top-menu-item" id="btn-boards-gallery">🗂️ Semua Papan &amp; Tapis Buku Teks</button>
+            <button class="top-menu-item" id="btn-edit-board-details">📚 Subjek &amp; Muka Surat Buku Teks</button>
             <button class="top-menu-item" id="btn-templates">📋 Galeri Templat</button>
-            <button class="top-menu-item" id="btn-bg-toggle">🎨 Latar: Titik</button>
-            <button class="top-menu-item" id="btn-theme-toggle-menu">🌙 Tema Kanvas: Cerah</button>
             <div class="top-menu-divider"></div>
-            <button class="top-menu-item" id="btn-quick-paste-menu">📋 Tampal Gambar / Teks dari Luar</button>
+            <button class="top-menu-item" id="btn-quick-paste-menu">📋 Tampal Gambar / GIF / Teks</button>
             <button class="top-menu-item" id="btn-import-json">📥 Import Fail JSON</button>
             <button class="top-menu-item" id="btn-export-json">📤 Eksport Fail JSON</button>
             <button class="top-menu-item" id="btn-export-png">🖼️ Simpan PNG</button>
@@ -1949,7 +2013,7 @@
 
         <!-- Kategori 2: Pengajaran & Kelas -->
         <div class="top-cat-anchor">
-          <button class="icon-btn" id="btn-cat-teach" title="Kategori Alat Pengajaran & Kelas">🎓 Pengajaran ▾</button>
+          <button class="icon-btn" id="btn-cat-teach" title="Kategori Alat Pengajaran & Kelas">🎓 Kelas ▾</button>
           <div class="top-cat-menu" id="menu-cat-teach">
             <button class="top-menu-item" id="btn-class-header">🏫 Header Kelas (Rumi)</button>
             <button class="top-menu-item" id="btn-class-header-rtl">🕌 Header Kelas (Arab/Jawi)</button>
@@ -1968,32 +2032,39 @@
 
       <div class="top-bar-group">
         <!-- Butang Verbal Suara-ke-Teks Bahasa Melayu -->
-        <button class="verbal-btn" id="btn-verbal-bm" title="Verbal BM: Klik lokasi/kotak teks & bercakap Bahasa Melayu untuk menaip automatik">
-          🎙️ Verbal BM
+        <button class="verbal-btn" id="btn-verbal-bm" title="Verbal BM: Bercakap Bahasa Melayu untuk menaip automatik">
+          🎙️ Verbal
         </button>
 
         <button class="icon-btn" id="btn-undo" title="Buat Asal (Ctrl+Z)" disabled>↩</button>
         <button class="icon-btn" id="btn-redo" title="Buat Semula (Ctrl+Y)" disabled>↪</button>
-        <button class="icon-btn" id="btn-canvas-theme" title="Tukar Tema Kanvas: Cerah / Gelap">🌙 Gelap</button>
-        <button class="icon-btn" id="btn-focus-mode" title="Mod Fokus Pengajaran: Luaskan Ruang Kanvas (Alt+F)">👁️ Fokus</button>
-        <button class="icon-btn" id="btn-toggle-orientation" title="Tukar Paparan Telefon: Melintang / Potret">🔄 Melintang</button>
-        <button class="icon-btn" id="btn-fullscreen-toggle" title="Pilihan Skrin Penuh Laptop & Telefon">⛶ Skrin Penuh</button>
-        <div class="divider-v"></div>
 
-        <!-- Kategori 3: Segerak Google Sheet & Storan -->
+        <!-- Kategori 3: Paparan, Tema, Fokus & Orientasi -->
+        <div class="top-cat-anchor">
+          <button class="icon-btn" id="btn-cat-view" title="Kategori Tema Kanvas, Latar, Fokus & Skrin Penuh">🎨 Paparan ▾</button>
+          <div class="top-cat-menu right-align" id="menu-cat-view">
+            <button class="top-menu-item" id="btn-bg-toggle">🎨 Latar: Titik</button>
+            <button class="top-menu-item" id="btn-canvas-theme">🌙 Tema Kanvas: Cerah</button>
+            <button class="top-menu-item" id="btn-focus-mode">👁️ Mod Fokus Pengajaran</button>
+            <button class="top-menu-item" id="btn-toggle-orientation">🔄 Orientasi: Melintang</button>
+            <button class="top-menu-item" id="btn-fullscreen-toggle">⛶ Skrin Penuh</button>
+          </div>
+        </div>
+
+        <!-- Kategori 4: Segerak Google Sheet & Storan -->
         <div class="top-cat-anchor">
           <button class="sync-status-pill" id="btn-sync-indicator" title="Status Segerak Live & Storan">
             <span class="sync-dot"></span>
-            <span id="sync-status-text">Live: Sedia ▾</span>
+            <span id="sync-status-text">Live ▾</span>
           </button>
           <div class="top-cat-menu right-align" id="menu-cat-sync">
             <button class="top-menu-item" id="btn-quick-sync-now">⚡ Segerak Sekarang ke Sheet</button>
-            <button class="top-menu-item" id="btn-cloud-sheet">☁️ Tetapan Google Sheet & Drive</button>
+            <button class="top-menu-item" id="btn-cloud-sheet">☁️ Tetapan Google Sheet &amp; Drive</button>
             <button class="top-menu-item" id="btn-storage-manager">💾 Info Storan (<span id="storage-percent-badge">Live</span>)</button>
           </div>
         </div>
 
-        <button class="icon-btn primary" id="btn-present" title="Bentang Slaid Bingkai (F5)">▶ Bentang</button>
+        <button class="icon-btn primary" id="btn-present" title="Bentang Slaid Bingkai (F5)">▶</button>
       </div>
     </header>
 
@@ -2155,15 +2226,15 @@
 
           <div style="border:1px solid var(--border-subtle);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;">
             <label style="font-size:12px;font-weight:700;color:var(--text-primary);">
-              1. Dokumen PDF (menyokong fail besar 30 MB - 50 MB+), Word (.docx) atau Excel (.xlsx / .csv)
+              1. Muat Naik Dokumen (PDF/Word/Excel), Audio (.mp3/.wav/.m4a) atau Gambar GIF (Maksimum 100 MB)
             </label>
             <input
               type="file"
               id="doc-file-input"
-              accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.gif,.mp3,.wav,.ogg,.m4a,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,image/gif,audio/*"
               style="font-size:12.5px;user-select:text;-webkit-user-select:text;"
             />
-            <span id="doc-selected-label" style="font-size:11.5px;color:var(--text-secondary);">Tiada fail dokumen dipilih lagi (PDF besar 30 MB+ terus disimpan ke Drive &amp; Sheet).</span>
+            <span id="doc-selected-label" style="font-size:11.5px;color:var(--text-secondary);">Tiada fail dipilih lagi (Menyokong PDF, Word, Excel, GIF &amp; Audio sehingga 100 MB terus ke Drive).</span>
             <div id="doc-upload-progress-wrap" style="display:none;flex-direction:column;gap:4px;">
               <div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
                 <div id="doc-upload-progress-bar" style="width:0%;height:100%;background:#0f6cbd;transition:width 0.2s ease;"></div>
@@ -2225,76 +2296,69 @@
       </div>
     </div>
 
-    <!-- MODAL PENGURUSAN STORAN & KOUTA -->
+    <!-- MODAL PENGURUSAN PENYIMPANAN LIVE -->
     <div class="modal-backdrop" id="storage-modal">
-      <div class="modal-card" style="max-width:500px;">
+      <div class="modal-card" style="max-width:480px;">
         <div class="modal-header">
-          <h3>Status Penyegerakan Live & Storan</h3>
+          <h3>Status Penyimpanan Live (Google Sheet)</h3>
           <button class="icon-btn" id="btn-close-storage">✕</button>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;">
-            <span>Mod Penyimpanan Aktif</span>
-            <span id="storage-detail-text">100% Live Google Sheet &amp; Drive</span>
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="background:#f8fafc;border:1px solid var(--border-subtle);border-radius:10px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px;">
+              <span>Mod Penyimpanan</span>
+              <span id="storage-detail-text">100% Live Google Sheet</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
+              Semua papan putih, akaun guru, lukisan, dan media anda disimpan secara langsung ke dalam Google Sheet &amp; Google Drive tanpa membebankan memori pelayar.
+            </p>
           </div>
-          <div style="width:100%;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
-            <div id="storage-progress-bar" style="width:100%;height:100%;background:#16a34a;transition:width 0.25s ease, background 0.25s ease;"></div>
-          </div>
-          <p id="storage-advice-text" style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-            Semua perubahan dan fail besar (PDF, Word, Excel, gambar) disimpan secara automatik &amp; live terus ke akaun Google Sheet anda.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-            <button class="icon-btn" id="btn-clear-history">Kosongkan Sejarah Undo/Redo</button>
-            <button class="icon-btn primary" id="btn-storage-export">Muat Turun Sandaran JSON</button>
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button class="icon-btn" id="btn-clear-history" style="border:1px solid #cbd5e1;">🧹 Kosongkan Sejarah Undo</button>
+            <button class="icon-btn primary" id="btn-storage-export">📤 Sandaran JSON</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- MODAL SEGERAK AWAN (GOOGLE SHEET & DRIVE APPS SCRIPT) -->
+    <!-- MODAL SEGERAK GOOGLE SHEET & DRIVE LIVE -->
     <div class="modal-backdrop" id="cloud-modal">
-      <div class="modal-card" style="max-width:640px;">
+      <div class="modal-card" style="max-width:560px;">
         <div class="modal-header">
-          <h3>Integrasi Google Sheet & Google Drive (Apps Script)</h3>
+          <h3>Segerak Live Google Sheet &amp; Google Drive</h3>
           <button class="icon-btn" id="btn-close-cloud">✕</button>
         </div>
-        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;">
-          <label style="font-size:12px;font-weight:700;color:var(--text-secondary);">
-            URL Web App Google Apps Script (berakhir dengan /exec)
-          </label>
-          <input
-            type="url"
-            id="gas-webapp-url"
-            value="https://script.google.com/macros/s/AKfycbzTAZizwDQU9XWpMNHkNrJiJak6u-op2vx-wM8O3NgBynweDmSdPkLdMBol8pYN-VQe/exec"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;user-select:text;-webkit-user-select:text;"
-          />
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <label style="font-size:12px;font-weight:700;color:var(--text-primary);">
+              URL Web App Google Apps Script (/exec)
+            </label>
+            <input
+              type="text"
+              id="gas-webapp-url"
+              value="https://script.google.com/macros/s/AKfycbxJ3RWSKMKxb9ciacwHQKDSEf_nvuz6a9d6fnZtIm_8SObHb_Pj4aq4vIJaMxCvbEVb/exec"
+              style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:var(--radius-sm);font-size:12.5px;user-select:text;-webkit-user-select:text;"
+            />
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="icon-btn primary" id="btn-cloud-save">Simpan ke Google Sheet</button>
-            <button class="icon-btn" id="btn-cloud-refresh">Muat Senarai Papan</button>
-            <button class="icon-btn" id="btn-cloud-init-headers">Jana Header Sheet</button>
+            <button class="icon-btn primary" id="btn-cloud-save">☁️ Simpan Sekarang</button>
+            <button class="icon-btn" id="btn-cloud-refresh" style="border:1px solid #cbd5e1;">🔄 Senarai Papan Saya</button>
+            <button class="icon-btn" id="btn-cloud-init-headers" style="border:1px solid #cbd5e1;">📑 Jana Header Sheet</button>
           </div>
-          <div id="cloud-status-msg" style="font-size:12px;color:var(--text-secondary);">
-            Mod Segerak Live Aktif • Folder Google Drive Arkib: <code>1reNEzAKRlXBhYJQk3RtMfM2lrMZ1L4ZM</code>
-          </div>
-          <div style="border-top:1px solid var(--border-subtle);padding-top:10px;">
-            <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text-primary);">
-              Senarai Papan Tersimpan dalam Akaun Anda:
-            </div>
-            <div id="cloud-boards-list" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
-          </div>
+          <div id="cloud-status-msg" style="font-size:12px;color:var(--text-secondary);font-weight:600;"></div>
+          <div id="cloud-boards-list" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
         </div>
       </div>
     </div>
 
-    <!-- MODAL GALERI SEMUA PAPAN PUTIH MILIK GURU -->
+    <!-- MODAL GALERI SEMUA PAPAN PUTIH MILIK GURU + PENAPIS SUBJEK & BUKU TEKS -->
     <div class="modal-backdrop" id="boards-gallery-modal">
-      <div class="modal-card" style="max-width:860px;">
+      <div class="modal-card" style="max-width:880px;">
         <div class="modal-header">
           <div>
             <h3>Semua Papan Putih Saya (<span id="gallery-owner-name">Guru</span>)</h3>
             <p style="font-size:12px;color:var(--text-secondary);margin-top:2px;">
-              Urus semua papan putih anda merentas peranti dan buka papan lain bila-bila masa.
+              Tapis mengikut Subjek atau Muka Surat Buku Teks untuk mencari papan PdP hari ini.
             </p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2304,7 +2368,69 @@
             <button class="icon-btn" id="btn-close-boards-gallery">✕</button>
           </div>
         </div>
-        <div id="boards-gallery-container" style="padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px;overflow-y:auto;max-height:66vh;"></div>
+        <div style="padding:10px 20px;background:#f8fafc;border-bottom:1px solid var(--border-subtle);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="filter-gallery-subject" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;font-weight:600;background:#ffffff;color:#0f172a;">
+            <option value="">Semua Subjek</option>
+            <option value="Pendidikan Islam">Pendidikan Islam</option>
+            <option value="Matematik">Matematik</option>
+            <option value="Sains">Sains</option>
+            <option value="Bahasa Melayu">Bahasa Melayu</option>
+            <option value="Bahasa Inggeris">Bahasa Inggeris</option>
+            <option value="Pendidikan Jasmani">Pendidikan Jasmani</option>
+            <option value="Pendidikan Kesihatan">Pendidikan Kesihatan</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="Umum">Umum</option>
+          </select>
+          <input
+            type="text"
+            id="filter-gallery-page"
+            placeholder="Cari Muka Surat Buku Teks (cth: 45 atau ms 12)..."
+            style="flex:1;min-width:180px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;user-select:text;-webkit-user-select:text;"
+          />
+          <button type="button" class="icon-btn" id="btn-reset-gallery-filter">Set Semula Tapis</button>
+        </div>
+        <div id="boards-gallery-container" style="padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px;overflow-y:auto;max-height:60vh;"></div>
+      </div>
+    </div>
+
+    <!-- MODAL PERINCIAN PAPAN PUTIH (SUBJEK & MUKA SURAT BUKU TEKS) -->
+    <div class="modal-backdrop" id="board-details-modal">
+      <div class="modal-card" style="max-width:460px;">
+        <div class="modal-header">
+          <h3>Maklumat Subjek &amp; Buku Teks Whiteboard</h3>
+          <button class="icon-btn" id="btn-close-board-details">✕</button>
+        </div>
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <label style="font-size:12px;font-weight:700;color:#334155;">Tajuk Whiteboard</label>
+            <input type="text" id="detail-board-title" style="padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;user-select:text;-webkit-user-select:text;" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <label style="font-size:12px;font-weight:700;color:#334155;">Subjek Pengajaran</label>
+            <select id="detail-board-subject" style="padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;background:#ffffff;color:#0f172a;">
+              <option value="Pendidikan Islam">Pendidikan Islam</option>
+              <option value="Matematik">Matematik</option>
+              <option value="Sains">Sains</option>
+              <option value="Bahasa Melayu">Bahasa Melayu</option>
+              <option value="Bahasa Inggeris">Bahasa Inggeris</option>
+              <option value="Pendidikan Jasmani">Pendidikan Jasmani</option>
+              <option value="Pendidikan Kesihatan">Pendidikan Kesihatan</option>
+              <option value="Sejarah">Sejarah</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <label style="font-size:12px;font-weight:700;color:#334155;">Muka Surat Buku Teks</label>
+            <input type="text" id="detail-board-page" placeholder="Contoh: ms. 24 - 27" style="padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;user-select:text;-webkit-user-select:text;" />
+          </div>
+          <p style="font-size:11px;color:#64748b;line-height:1.4;">
+            *Jika terdapat papan lain dengan tajuk &amp; maklumat buku teks yang sama, sistem akan menambah nombor <code>(1)</code>, <code>(2)</code> secara automatik.
+          </p>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" class="icon-btn" id="btn-cancel-board-details">Batal</button>
+            <button type="button" class="icon-btn primary" id="btn-save-board-details">Simpan Maklumat</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2321,7 +2447,7 @@
       const USER_SESSION_KEY = "kalam_murabbi_user_session_v1";
       const BOARD_META_KEY = "kalam_murabbi_board_meta_v1";
       const CLOUD_CONFIG_KEY = "kalam_murabbi_cloud_v1";
-      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzTAZizwDQU9XWpMNHkNrJiJak6u-op2vx-wM8O3NgBynweDmSdPkLdMBol8pYN-VQe/exec";
+      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxJ3RWSKMKxb9ciacwHQKDSEf_nvuz6a9d6fnZtIm_8SObHb_Pj4aq4vIJaMxCvbEVb/exec";
 
       const STICKY_COLORS = [
         "#fef08a",
@@ -2384,6 +2510,8 @@
 
       let state = {
         title: "Whiteboard 1",
+        subject: "Pendidikan Islam",
+        textbookPage: "",
         bgPattern: "dots",
         canvasTheme: "light", // "light" | "dark"
         objects: [],
@@ -2484,6 +2612,8 @@
 
         const safeState = {
           title: typeof rawState.title === "string" && rawState.title.trim() ? rawState.title.trim() : "Whiteboard 1",
+          subject: typeof rawState.subject === "string" && rawState.subject.trim() ? rawState.subject.trim() : "Umum",
+          textbookPage: typeof rawState.textbookPage === "string" ? rawState.textbookPage.trim() : "",
           bgPattern: BG_PATTERNS.includes(rawState.bgPattern) ? rawState.bgPattern : "dots",
           canvasTheme: rawState.canvasTheme === "dark" ? "dark" : "light",
           objects: safeObjects,
@@ -2504,7 +2634,14 @@
         return { ok: true, state: safeState, view: safeView };
       }
 
-      function compressPastedImageDataUrl(dataUrl, callback) {
+      function compressPastedImageDataUrl(dataUrl, callback, isGif = false) {
+        if (isGif || String(dataUrl || "").startsWith("data:image/gif")) {
+          const gifImg = new Image();
+          gifImg.onload = () => callback(dataUrl, gifImg.width || 360, gifImg.height || 260);
+          gifImg.onerror = () => callback(dataUrl, 360, 260);
+          gifImg.src = dataUrl;
+          return;
+        }
         const img = new Image();
         img.onload = () => {
           const MAX_DIM = 1400;
@@ -3071,6 +3208,8 @@
           username: currentUser.username,
           phone: currentUser.phone,
           title: state.title || "Whiteboard 1",
+          subject: state.subject || "Umum",
+          textbookPage: state.textbookPage || "",
           state: JSON.parse(JSON.stringify(state)),
           view: { ...view },
           queuedAt: Date.now()
@@ -3091,6 +3230,8 @@
             username: currentUser.username,
             phone: currentUser.phone,
             title: state.title || "Whiteboard 1",
+            subject: state.subject || "Umum",
+            textbookPage: state.textbookPage || "",
             state: JSON.parse(JSON.stringify(state)),
             view: { ...view },
             queuedAt: Date.now()
@@ -3105,6 +3246,8 @@
           username: currentUser.username,
           phone: currentUser.phone,
           title: state.title || "Whiteboard 1",
+          subject: state.subject || "Umum",
+          textbookPage: state.textbookPage || "",
           state: JSON.parse(JSON.stringify(state)),
           view: { ...view },
           queuedAt: Date.now()
@@ -3124,8 +3267,11 @@
               username: job.username,
               phone: job.phone,
               title: job.title,
+              subject: job.subject,
+              textbookPage: job.textbookPage,
               state: job.state,
-              view: job.view
+              view: job.view,
+              queuedAt: job.queuedAt
             })
           });
           const data = await res.json();
@@ -3222,7 +3368,6 @@
           try {
             const res = await fetch(url, {
               method: "POST",
-              redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify(payload)
             });
@@ -3232,16 +3377,13 @@
           }
 
           if (!data || (data.status === "error" && String(data.message || "").includes("Tindakan tidak dikenali"))) {
-            const qsParams = new URLSearchParams(payload);
-            const fallbackRes = await fetch(`${url}?${qsParams.toString()}`, {
-              method: "GET",
-              redirect: "follow"
-            });
-            data = await fallbackRes.json();
+            const qsParams = new URLSearchParams(payload).toString();
+            const getRes = await fetch(`${url}?${qsParams}`);
+            data = await getRes.json();
           }
 
-          if (!data || data.status !== "success" || !data.user) {
-            throw new Error((data && data.message) || "Log masuk gagal.");
+          if (data.status !== "success" || !data.user) {
+            throw new Error(data.message || "Log masuk gagal.");
           }
 
           saveUserSession(data.user);
@@ -3252,23 +3394,57 @@
           if (cachedBoardsList.length > 0) {
             await switchToWhiteboard(cachedBoardsList[0].boardId, true);
           } else {
-            setupDefaultWelcomeBoard();
             currentBoardMeta = {
               boardId: `board_${Date.now().toString(36)}`,
               username: data.user.username,
               updatedAt: new Date().toLocaleString("ms-MY")
             };
             saveCurrentBoardMeta();
+            setupDefaultWelcomeBoard();
             saveBoardToGoogleSheet(true);
           }
         } catch (err) {
-          authErrorMsg.textContent = err.message;
+          authErrorMsg.textContent = err.message || "Gagal menyambung ke pelayan.";
           authErrorMsg.style.display = "block";
         } finally {
           authSubmitBtn.disabled = false;
-          authSubmitBtn.textContent = authMode === "register" ? "Daftar Akaun & Masuk" : "Log Masuk ke Papan Putih";
+          authSubmitBtn.textContent =
+            authMode === "register" ? "Daftar Akaun & Masuk" : "Log Masuk ke Papan Putih";
         }
       });
+
+      function updateHeaderMetaSummary() {
+        const summaryEl = document.getElementById("header-meta-summary");
+        if (!summaryEl) return;
+        const subj = state.subject || "Umum";
+        const pg = (state.textbookPage || "").trim();
+        summaryEl.textContent = pg ? `${subj} • ${pg}` : subj;
+      }
+
+      function resolveUniqueBoardTitle(desiredTitle, subject, textbookPage, ignoreBoardId) {
+        const cleanBase = String(desiredTitle || "Whiteboard 1").trim().replace(/\s*\(\d+\)$/, "");
+        const normSubj = String(subject || "Umum").trim().toLowerCase();
+        const normPage = String(textbookPage || "").trim().toLowerCase();
+
+        const otherBoards = cachedBoardsList.filter((b) => String(b.boardId) !== String(ignoreBoardId));
+        const hasSameBaseAndMeta = (candidateTitle) => {
+          return otherBoards.some((b) => {
+            const bTitle = String(b.title || "").trim().toLowerCase();
+            const bSubj = String(b.subject || "Umum").trim().toLowerCase();
+            const bPage = String(b.textbookPage || "").trim().toLowerCase();
+            return bTitle === candidateTitle.toLowerCase() && bSubj === normSubj && bPage === normPage;
+          });
+        };
+
+        if (!hasSameBaseAndMeta(cleanBase)) {
+          return cleanBase;
+        }
+        let counter = 1;
+        while (hasSameBaseAndMeta(`${cleanBase} (${counter})`)) {
+          counter += 1;
+        }
+        return `${cleanBase} (${counter})`;
+      }
 
       function renderBoardsGallery(boards = []) {
         if (!boardsGalleryContainer) return;
@@ -3277,22 +3453,44 @@
           list.unshift({
             boardId: currentBoardMeta.boardId,
             title: state.title || "Whiteboard 1",
+            subject: state.subject || "Umum",
+            textbookPage: state.textbookPage || "",
             objectCount: state.objects.length,
             strokeCount: state.strokes.length,
             updatedAt: currentBoardMeta.updatedAt || "Semasa"
           });
         }
+        const filterSubj = ((document.getElementById("filter-gallery-subject") || {}).value || "").trim().toLowerCase();
+        const filterPage = ((document.getElementById("filter-gallery-page") || {}).value || "").trim().toLowerCase();
+
+        const filteredList = list.filter((b) => {
+          const bSubj = String(b.subject || "Umum").trim().toLowerCase();
+          const bPage = String(b.textbookPage || "").trim().toLowerCase();
+          const bTitle = String(b.title || "").trim().toLowerCase();
+          if (filterSubj && bSubj !== filterSubj) return false;
+          if (filterPage && !bPage.includes(filterPage) && !bTitle.includes(filterPage)) return false;
+          return true;
+        });
+
         boardsGalleryContainer.innerHTML = "";
-        list.forEach((b) => {
+        if (filteredList.length === 0) {
+          boardsGalleryContainer.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:24px;">Tiada papan putih sepadan dengan tapis Subjek / Muka Surat Buku Teks.</p>`;
+          return;
+        }
+
+        filteredList.forEach((b) => {
           const isCurrent = String(b.boardId) === String(currentBoardMeta.boardId);
           const card = document.createElement("div");
           card.className = "template-card";
           if (isCurrent) card.style.borderColor = "#0f6cbd";
+          const subjLabel = b.subject || "Umum";
+          const pageBadge = b.textbookPage ? ` • 📖 ${escapeHtml(b.textbookPage)}` : "";
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <h4>${escapeHtml(b.title || "Whiteboard")}</h4>
               ${isCurrent ? '<span style="font-size:10px;font-weight:800;background:#eff6ff;color:#0f6cbd;padding:2px 7px;border-radius:999px;">AKTIF</span>' : ""}
             </div>
+            <div style="font-size:11.5px;font-weight:700;color:#0f6cbd;">📚 ${escapeHtml(subjLabel)}${pageBadge}</div>
             <p>${b.objectCount || 0} objek • ${b.strokeCount || 0} lakaran<br><span style="font-size:11px;color:#94a3b8;">${escapeHtml(b.updatedAt || "")}</span></p>
             <div style="display:flex;gap:6px;margin-top:6px;">
               <button class="icon-btn primary btn-open-board" style="flex:1;justify-content:center;">${isCurrent ? "Sedang Dibuka" : "Buka Papan"}</button>
@@ -3340,9 +3538,9 @@
           await saveBoardToGoogleSheet(true);
         }
 
-        const nextNum = Math.floor(100 + Math.random() * 900);
         const newBoardId = `board_${Date.now().toString(36)}`;
-        const newTitle = `Whiteboard ${nextNum}`;
+        const activeSubj = state.subject || "Pendidikan Islam";
+        const newTitle = resolveUniqueBoardTitle("Whiteboard", activeSubj, "", newBoardId);
 
         currentBoardMeta = {
           boardId: newBoardId,
@@ -3353,6 +3551,8 @@
 
         state = {
           title: newTitle,
+          subject: activeSubj,
+          textbookPage: "",
           bgPattern: "dots",
           canvasTheme: state.canvasTheme || "light",
           objects: [
@@ -3364,7 +3564,7 @@
               width: 680,
               height: 430,
               text: "Bingkai 1",
-              bodyText: "Klik dua kali di sini atau tekan Verbal BM untuk menaip nota slaid...",
+              bodyText: "Klik dua kali di sini atau tekan Verbal untuk menaip nota slaid...",
               zIndex: 0,
               locked: false
             }
@@ -3379,6 +3579,7 @@
         selectedObjectId = null;
 
         boardTitleInput.value = newTitle;
+        updateHeaderMetaSummary();
         applyTransform();
         updateBackgroundPattern();
         renderObjects();
@@ -3407,6 +3608,8 @@
           const payload = data.board.payload || {};
           const rawCandidate = {
             title: data.board.title || (payload.state && payload.state.title) || "Whiteboard",
+            subject: data.board.subject || (payload.state && payload.state.subject) || "Umum",
+            textbookPage: data.board.textbookPage || (payload.state && payload.state.textbookPage) || "",
             bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
             canvasTheme: (payload.state && payload.state.canvasTheme) || "light",
             objects: (payload.state && payload.state.objects) || [],
@@ -3434,6 +3637,8 @@
           selectedObjectId = null;
 
           boardTitleInput.value = state.title;
+          updateHeaderMetaSummary();
+          applyCanvasTheme(state.canvasTheme || "light", false);
           applyTransform();
           updateBackgroundPattern();
           renderObjects();
@@ -3988,6 +4193,12 @@
             inkCtx.arc(pts[0].x, pts[0].y, stroke.width / 2, 0, Math.PI * 2);
             inkCtx.fillStyle = stroke.color;
             inkCtx.fill();
+          } else if (stroke.isStraightLine && pts.length >= 2) {
+            const p0 = pts[0];
+            const p1 = pts[pts.length - 1];
+            inkCtx.moveTo(p0.x, p0.y);
+            inkCtx.lineTo(p1.x, p1.y);
+            inkCtx.stroke();
           } else {
             inkCtx.moveTo(pts[0].x, pts[0].y);
             for (let i = 1; i < pts.length - 1; i++) {
@@ -4298,6 +4509,57 @@
           } else if (obj.type === "stamp") {
             el.classList.add("wb-stamp");
             el.textContent = obj.emoji || "⭐";
+          } else if (obj.type === "table") {
+            el.classList.add("wb-table-card");
+            const rowsData = Array.isArray(obj.rows) && obj.rows.length
+              ? obj.rows
+              : [
+                  ["Perkara", "Huraian", "Catatan"],
+                  ["1.", "", ""],
+                  ["2.", "", ""]
+                ];
+            const table = document.createElement("table");
+            table.className = "wb-table-grid";
+            rowsData.forEach((rArr, rIdx) => {
+              const tr = document.createElement("tr");
+              rArr.forEach((cellVal, cIdx) => {
+                const td = document.createElement("td");
+                td.textContent = cellVal || "";
+                applyTextStyling(td, obj, cellVal || "");
+                td.addEventListener("dblclick", (ev) => {
+                  ev.stopPropagation();
+                  if (obj.locked) return;
+                  td.contentEditable = "true";
+                  td.focus();
+                  const finishCellEdit = () => {
+                    td.contentEditable = "false";
+                    pushHistory();
+                    if (!Array.isArray(obj.rows)) obj.rows = rowsData;
+                    obj.rows[rIdx][cIdx] = td.textContent || "";
+                    scheduleSave();
+                  };
+                  td.addEventListener("blur", finishCellEdit, { once: true });
+                });
+                td.addEventListener("pointerdown", (ev) => {
+                  if (td.isContentEditable) ev.stopPropagation();
+                });
+                tr.appendChild(td);
+              });
+              table.appendChild(tr);
+            });
+            el.appendChild(table);
+          } else if (obj.type === "audio") {
+            el.classList.add("wb-audio-card");
+            el.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎵 ${escapeHtml(obj.title || "Rakaman Audio")}</span>
+              </div>
+              <audio controls preload="metadata" src="${escapeHtml(obj.audioUrl || "")}"></audio>
+            `;
+            const audioEl = el.querySelector("audio");
+            if (audioEl) {
+              audioEl.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+            }
           }
 
           attachResizeHandles(el, obj);
@@ -4807,7 +5069,7 @@
         }
 
         if (toolName === "hand") viewport.className = "cursor-grab";
-        else if (["pen", "highlighter", "eraser", "shape", "connector"].includes(toolName)) {
+        else if (["pen", "highlighter", "eraser", "shape", "connector", "line"].includes(toolName)) {
           viewport.className = "cursor-crosshair";
         } else if (toolName === "text") {
           viewport.className = "cursor-text";
@@ -4876,7 +5138,7 @@
           return;
         }
 
-        if (activeTool === "pen" || activeTool === "highlighter") {
+        if (activeTool === "pen" || activeTool === "highlighter" || activeTool === "line") {
           pushHistory();
           const snapped = snapScreenPointToRuler(e.clientX, e.clientY);
           const startPt = snapped.snapped
@@ -4887,6 +5149,7 @@
             color: toolSettings.penColor,
             width: activeTool === "highlighter" ? toolSettings.penWidth * 4 : toolSettings.penWidth,
             isHighlighter: activeTool === "highlighter",
+            isStraightLine: activeTool === "line",
             points: [startPt]
           };
           dragState = { mode: "draw", stroke, snappedToRuler: snapped.snapped };
@@ -5093,7 +5356,11 @@
           const worldPt = snapped.snapped
             ? { x: (snapped.stageX - view.x) / view.scale, y: (snapped.stageY - view.y) / view.scale }
             : screenToWorld(e.clientX, e.clientY);
-          dragState.stroke.points.push(worldPt);
+          if (dragState.stroke.isStraightLine) {
+            dragState.stroke.points = [dragState.stroke.points[0], worldPt];
+          } else {
+            dragState.stroke.points.push(worldPt);
+          }
           renderStrokes(dragState.stroke);
           return;
         }
@@ -5300,6 +5567,7 @@
       });
 
       document.getElementById("btn-templates").addEventListener("click", () => {
+        closeAllTopMenus();
         templatesModal.classList.add("open");
       });
 
@@ -5308,6 +5576,7 @@
       });
 
       document.getElementById("btn-export-json").addEventListener("click", () => {
+        closeAllTopMenus();
         const dataStr = JSON.stringify({ state, view }, null, 2);
         const blob = new Blob([dataStr], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -5320,6 +5589,7 @@
       });
 
       document.getElementById("btn-import-json").addEventListener("click", () => {
+        closeAllTopMenus();
         jsonFileInput.click();
       });
 
@@ -5339,6 +5609,7 @@
             state = validation.state;
             if (validation.view) view = validation.view;
             boardTitleInput.value = state.title || "Whiteboard 1";
+            updateHeaderMetaSummary();
             applyCanvasTheme(state.canvasTheme || "light", false);
             applyTransform();
             updateBackgroundPattern();
@@ -5355,6 +5626,7 @@
       });
 
       document.getElementById("btn-export-png").addEventListener("click", () => {
+        closeAllTopMenus();
         const stageDim = getStageSize();
         const exportCanvas = document.createElement("canvas");
         exportCanvas.width = stageDim.width;
@@ -5448,6 +5720,7 @@
       });
 
       document.getElementById("btn-clear-all").addEventListener("click", () => {
+        closeAllTopMenus();
         if (!state.objects.length && !state.strokes.length) return;
         pushHistory();
         state.objects = [];
@@ -5539,6 +5812,7 @@
       }
 
       document.getElementById("btn-toggle-timer").addEventListener("click", () => {
+        closeAllTopMenus();
         timerWidget.classList.toggle("open");
         updateTimerUi();
       });
@@ -5699,7 +5973,7 @@
       }
 
       async function uploadLargeFileInChunksToDrive(file, gasUrl, onProgress) {
-        const CHUNK_BYTES = 1.5 * 1024 * 1024;
+        const CHUNK_BYTES = 2 * 1024 * 1024;
         const totalChunks = Math.max(1, Math.ceil(file.size / CHUNK_BYTES));
         const uploadId = `up_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 
@@ -5745,13 +6019,64 @@
       function processDocumentFileForCanvas(file, onComplete) {
         const fileName = file.name || "Dokumen";
         const lowerName = fileName.toLowerCase();
+        const maxBytes = 100 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showToast("Saiz fail melebihi had 100 MB Google Apps Script. Sila mampatkan fail bawah 100 MB.");
+          return;
+        }
+
+        if (lowerName.endsWith(".gif")) {
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            placePastedImageDataUrl(String(evt.target.result || ""), null, true);
+            embedModal.classList.remove("open");
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        if (lowerName.endsWith(".mp3") || lowerName.endsWith(".wav") || lowerName.endsWith(".ogg") || lowerName.endsWith(".m4a")) {
+          const localAudioUrl = URL.createObjectURL(file);
+          const url = getActiveGasUrl();
+          if (url) {
+            if (docUploadProgressWrap) docUploadProgressWrap.style.display = "flex";
+            uploadLargeFileInChunksToDrive(file, url, (pct, msg) => {
+              if (docUploadProgressBar) docUploadProgressBar.style.width = `${pct}%`;
+              if (docUploadProgressText) docUploadProgressText.textContent = msg;
+            })
+              .then((upRes) => {
+                if (docUploadProgressWrap) docUploadProgressWrap.style.display = "none";
+                const directAudioUrl = `https://drive.google.com/uc?export=download&id=${upRes.fileId}`;
+                onComplete({
+                  kind: "audio",
+                  title: fileName,
+                  audioUrl: directAudioUrl
+                });
+              })
+              .catch(() => {
+                if (docUploadProgressWrap) docUploadProgressWrap.style.display = "none";
+                onComplete({
+                  kind: "audio",
+                  title: fileName,
+                  audioUrl: localAudioUrl
+                });
+              });
+          } else {
+            onComplete({
+              kind: "audio",
+              title: fileName,
+              audioUrl: localAudioUrl
+            });
+          }
+          return;
+        }
 
         if (lowerName.endsWith(".pdf")) {
           const localBlobUrl = URL.createObjectURL(file);
           const url = getActiveGasUrl();
           const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
 
-          if (url && file.size <= 50 * 1024 * 1024) {
+          if (url && file.size <= maxBytes) {
             if (docUploadProgressWrap) docUploadProgressWrap.style.display = "flex";
             showToast(`Memuat naik PDF "${fileName}" (${sizeMb} MB) ke Google Drive...`);
 
@@ -5890,6 +6215,27 @@
         if (selectedDocFile) {
           processDocumentFileForCanvas(selectedDocFile, (docMeta) => {
             pushHistory();
+            if (docMeta.kind === "audio") {
+              const box = getPlacementCoordsForTarget(targetFrameId, 340, 96, 0);
+              const audioObj = {
+                id: generateId("audio"),
+                type: "audio",
+                title: docMeta.title,
+                audioUrl: docMeta.audioUrl,
+                x: box.x,
+                y: box.y,
+                width: box.width,
+                height: box.height,
+                parentFrameId: box.parentFrameId,
+                zIndex: getNextZIndex()
+              };
+              state.objects.push(audioObj);
+              selectObject(audioObj.id);
+              embedModal.classList.remove("open");
+              saveBoardToGoogleSheet(true);
+              showToast(`Audio "${docMeta.title}" berjaya dimasukkan!`);
+              return;
+            }
             const box = getPlacementCoordsForTarget(targetFrameId, 520, 360, 0);
             const docObj = {
               id: generateId("embed"),
@@ -5924,7 +6270,7 @@
         }
       });
 
-      function placePastedImageDataUrl(rawDataUrl, customWorldPt = null) {
+      function placePastedImageDataUrl(rawDataUrl, customWorldPt = null, isGif = false) {
         compressPastedImageDataUrl(rawDataUrl, (compressedDataUrl, w, h) => {
           pushHistory();
           const maxW = 460;
@@ -5967,7 +6313,7 @@
               ? "Gambar ditampal ke dalam Bingkai!"
               : "Gambar daripada papan klip berjaya ditampal!"
           );
-        });
+        }, isGif);
       }
 
       function placePastedExternalText(rawText, customWorldPt = null) {
@@ -6018,9 +6364,10 @@
             for (const clipItem of clipItems) {
               const imageType = clipItem.types.find((t) => t.startsWith("image/"));
               if (imageType) {
+                const isGif = imageType === "image/gif";
                 const blob = await clipItem.getType(imageType);
                 const reader = new FileReader();
-                reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""), customWorldPt);
+                reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""), customWorldPt, isGif);
                 reader.readAsDataURL(blob);
                 return;
               }
@@ -6083,10 +6430,11 @@
             const item = clipData.items[i];
             if (item.type && item.type.startsWith("image/")) {
               e.preventDefault();
+              const isGif = item.type === "image/gif";
               const blob = item.getAsFile();
               if (!blob) continue;
               const reader = new FileReader();
-              reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""), lastPasteWorldCoords);
+              reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""), lastPasteWorldCoords, isGif);
               reader.readAsDataURL(blob);
               return;
             }
@@ -6380,6 +6728,7 @@
       [
         ["btn-cat-board", "menu-cat-board"],
         ["btn-cat-teach", "menu-cat-teach"],
+        ["btn-cat-view", "menu-cat-view"],
         ["btn-sync-indicator", "menu-cat-sync"]
       ].forEach(([btnId, menuId]) => {
         const b = document.getElementById(btnId);
@@ -6420,12 +6769,13 @@
           `;
         } else if (catName === "write") {
           html = `
-            <div class="popover-title"><span>Alat Tulisan &amp; Pembaris</span></div>
+            <div class="popover-title"><span>Alat Tulisan (Sentiasa Lapisan Atas)</span></div>
             <div class="subtool-grid">
-              <button class="subtool-card ${activeTool === "pen" ? "active" : ""}" data-subtool="pen">🖊️ Pen</button>
+              <button class="subtool-card ${activeTool === "pen" ? "active" : ""}" data-subtool="pen">🖊️ Pen Conteng</button>
+              <button class="subtool-card ${activeTool === "line" ? "active" : ""}" data-subtool="line">📏 Garisan (Line)</button>
               <button class="subtool-card ${activeTool === "highlighter" ? "active" : ""}" data-subtool="highlighter">🖍️ Penyerlah</button>
               <button class="subtool-card ${activeTool === "eraser" ? "active" : ""}" data-subtool="eraser">🧽 Pemadam</button>
-              <button class="subtool-card ${rulerState.open ? "active" : ""}" data-action="toggle-ruler">📏 Pembaris Maya</button>
+              <button class="subtool-card ${rulerState.open ? "active" : ""}" data-action="toggle-ruler" style="grid-column:1/-1;">📏 Pembaris Maya</button>
             </div>
             <div class="popover-title" style="margin-top:4px;"><span>Warna Dakwat</span></div>
             <div class="swatch-grid">
@@ -6437,12 +6787,13 @@
           `;
         } else if (catName === "notes") {
           html = `
-            <div class="popover-title"><span>Teks, Nota &amp; Bentuk</span></div>
+            <div class="popover-title"><span>Teks, Jadual &amp; Bentuk</span></div>
             <div class="subtool-grid">
               <button class="subtool-card ${activeTool === "sticky" ? "active" : ""}" data-subtool="sticky">🟨 Nota Pelekit</button>
               <button class="subtool-card ${activeTool === "text" ? "active" : ""}" data-subtool="text">🔤 Kotak Teks</button>
+              <button class="subtool-card" data-action="insert-table">⊞ Jadual (Edit)</button>
               <button class="subtool-card ${activeTool === "shape" ? "active" : ""}" data-subtool="shape">🔷 Bentuk</button>
-              <button class="subtool-card ${activeTool === "stamp" ? "active" : ""}" data-subtool="stamp">⭐ Stempel</button>
+              <button class="subtool-card ${activeTool === "stamp" ? "active" : ""}" data-subtool="stamp" style="grid-column:1/-1;">⭐ Stempel</button>
             </div>
             <div class="shape-grid">
               <button class="shape-choice ${toolSettings.shapeType === "rect" ? "selected" : ""}" data-shapetype="rect">▭ Kotak</button>
@@ -6464,11 +6815,11 @@
           `;
         } else if (catName === "media") {
           html = `
-            <div class="popover-title"><span>Gambar, Video &amp; Dokumen</span></div>
+            <div class="popover-title"><span>Gambar, GIF, Audio &amp; Dokumen</span></div>
             <div style="display:flex;flex-direction:column;gap:6px;">
-              <button class="subtool-card" data-action="upload-image">🖼️ Muat Naik Gambar</button>
+              <button class="subtool-card" data-action="upload-image">🖼️ Muat Naik Gambar / GIF</button>
               <button class="subtool-card" data-action="paste-clipboard">📋 Tampal dari Papan Klip</button>
-              <button class="subtool-card" data-action="open-embed">🎬 Video Embed &amp; PDF/Word/Excel</button>
+              <button class="subtool-card" data-action="open-embed">🎵 Audio, Video &amp; PDF/Word/Excel</button>
             </div>
           `;
         }
@@ -6524,6 +6875,27 @@
             else if (act === "upload-image") imageFileInput.click();
             else if (act === "paste-clipboard") triggerClipboardPasteFromButton();
             else if (act === "open-embed") openMediaEmbedModal();
+            else if (act === "insert-table") {
+              pushHistory();
+              const box = getPlacementCoordsForTarget("", 420, 210, 0);
+              const tableObj = {
+                id: generateId("table"),
+                type: "table",
+                x: box.x,
+                y: box.y,
+                width: 420,
+                height: 210,
+                rows: [
+                  ["Tajuk 1", "Tajuk 2", "Tajuk 3"],
+                  ["Isi 1", "", ""],
+                  ["Isi 2", "", ""]
+                ],
+                zIndex: getNextZIndex()
+              };
+              state.objects.push(tableObj);
+              selectObject(tableObj.id);
+              showToast("Jadual dimasukkan — klik dua kali pada mana-mana kotak untuk mengedit!");
+            }
           });
         });
       }
@@ -6543,11 +6915,56 @@
       imageFileInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        const isGif = file.type === "image/gif" || (file.name || "").toLowerCase().endsWith(".gif");
         const reader = new FileReader();
-        reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""));
+        reader.onload = (evt) => placePastedImageDataUrl(String(evt.target.result || ""), null, isGif);
         reader.readAsDataURL(file);
         imageFileInput.value = "";
       });
+
+      const boardDetailsModal = document.getElementById("board-details-modal");
+      function openBoardDetailsModal() {
+        document.getElementById("detail-board-title").value = state.title || "Whiteboard 1";
+        document.getElementById("detail-board-subject").value = state.subject || "Pendidikan Islam";
+        document.getElementById("detail-board-page").value = state.textbookPage || "";
+        boardDetailsModal.classList.add("open");
+      }
+
+      document.getElementById("btn-board-meta-pill").addEventListener("click", openBoardDetailsModal);
+      document.getElementById("btn-edit-board-details").addEventListener("click", () => {
+        closeAllTopMenus();
+        openBoardDetailsModal();
+      });
+      document.getElementById("btn-close-board-details").addEventListener("click", () => boardDetailsModal.classList.remove("open"));
+      document.getElementById("btn-cancel-board-details").addEventListener("click", () => boardDetailsModal.classList.remove("open"));
+      document.getElementById("btn-save-board-details").addEventListener("click", () => {
+        const rawTitle = document.getElementById("detail-board-title").value || "Whiteboard 1";
+        const chosenSubj = document.getElementById("detail-board-subject").value || "Umum";
+        const chosenPage = document.getElementById("detail-board-page").value || "";
+        const finalTitle = resolveUniqueBoardTitle(rawTitle, chosenSubj, chosenPage, currentBoardMeta.boardId);
+
+        state.title = finalTitle;
+        state.subject = chosenSubj;
+        state.textbookPage = chosenPage.trim();
+        boardTitleInput.value = finalTitle;
+        updateHeaderMetaSummary();
+        boardDetailsModal.classList.remove("open");
+        scheduleSave();
+        showToast(`Maklumat papan dikemas kini: "${finalTitle}" (${chosenSubj})`);
+      });
+
+      const filterGallerySubjectEl = document.getElementById("filter-gallery-subject");
+      const filterGalleryPageEl = document.getElementById("filter-gallery-page");
+      if (filterGallerySubjectEl) filterGallerySubjectEl.addEventListener("change", () => renderBoardsGallery(cachedBoardsList));
+      if (filterGalleryPageEl) filterGalleryPageEl.addEventListener("input", () => renderBoardsGallery(cachedBoardsList));
+      const resetFilterBtn = document.getElementById("btn-reset-gallery-filter");
+      if (resetFilterBtn) {
+        resetFilterBtn.addEventListener("click", () => {
+          if (filterGallerySubjectEl) filterGallerySubjectEl.value = "";
+          if (filterGalleryPageEl) filterGalleryPageEl.value = "";
+          renderBoardsGallery(cachedBoardsList);
+        });
+      }
 
       contextToolbar.addEventListener("click", (e) => {
         const obj = state.objects.find((o) => o.id === selectedObjectId);
@@ -6864,6 +7281,8 @@
       function setupDefaultWelcomeBoard() {
         const teacherName = currentUser ? currentUser.username : "Guru";
         state.title = "Whiteboard 1";
+        state.subject = "Pendidikan Islam";
+        state.textbookPage = "";
         state.bgPattern = "dots";
         state.canvasTheme = "light";
         state.strokes = [];
@@ -6877,12 +7296,13 @@
             width: 680,
             height: 430,
             text: "Bingkai 1",
-            bodyText: `Assalamualaikum & Selamat Datang, ${teacherName}!\n• Tekan butang 🎙️ Verbal BM di atas untuk menaip menggunakan suara Bahasa Melayu.\n• Buka 📁 Papan > 📋 Galeri Templat untuk Peta Minda, SWOT, Kanban & Carta Alir.`,
+            bodyText: `Assalamualaikum & Selamat Datang, ${teacherName}!\n• Pilih Pen Conteng / Garisan untuk menulis terus di atas gambar, PDF, GIF & video.\n• Klik lencana Subjek di bar atas untuk menetapkan Subjek & Muka Surat Buku Teks.`,
             zIndex: 0,
             locked: false
           }
         ];
         boardTitleInput.value = state.title;
+        updateHeaderMetaSummary();
         applyCanvasTheme("light", false);
         renderObjects();
         renderStrokes();
@@ -6923,6 +7343,8 @@
               const check = validateAndSanitizeBoardState(
                 {
                   title: data.board.title || (payload.state && payload.state.title) || "Whiteboard 1",
+                  subject: data.board.subject || (payload.state && payload.state.subject) || "Umum",
+                  textbookPage: data.board.textbookPage || (payload.state && payload.state.textbookPage) || "",
                   bgPattern: data.board.bgPattern || (payload.state && payload.state.bgPattern) || "dots",
                   canvasTheme: (payload.state && payload.state.canvasTheme) || "light",
                   objects: (payload.state && payload.state.objects) || [],
@@ -6965,6 +7387,8 @@
           setupDefaultWelcomeBoard();
           saveBoardToGoogleSheet(true);
         } else {
+          boardTitleInput.value = state.title;
+          updateHeaderMetaSummary();
           applyCanvasTheme(state.canvasTheme || "light", false);
           applyTransform();
           updateBackgroundPattern();
